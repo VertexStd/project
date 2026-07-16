@@ -598,11 +598,14 @@ export function getBestsellers(): Product[] {
 }
 
 export function getRelated(product: Product, count = 4): Product[] {
-  return PRODUCTS.filter(
+  const sameCategory = PRODUCTS.filter(
     (p) => p.id !== product.id && p.category === product.category,
-  )
-    .concat(PRODUCTS.filter((p) => p.id !== product.id))
-    .slice(0, count);
+  );
+  const others = PRODUCTS.filter((p) => p.id !== product.id);
+  const deduped = Array.from(
+    new Map([...sameCategory, ...others].map((p) => [p.id, p])).values(),
+  );
+  return deduped.slice(0, count);
 }
 
 export const CATEGORIES: { key: ProductCategory; label: string }[] = [

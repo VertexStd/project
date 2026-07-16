@@ -19,9 +19,14 @@ export const metadata = buildMetadata({
 
 export default function HomePage() {
   const bestsellers = getBestsellers();
-  const newArrivals = PRODUCTS.filter((p) => p.isNew || p.limited).concat(
-    PRODUCTS.slice(0, 4),
-  );
+  const newArrivals = Array.from(
+    new Map(
+      [...PRODUCTS.filter((p) => p.isNew || p.limited), ...PRODUCTS].map((p) => [
+        p.id,
+        p,
+      ]),
+    ).values(),
+  ).slice(0, 8);
 
   return (
     <>
