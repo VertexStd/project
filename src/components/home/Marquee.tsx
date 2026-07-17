@@ -16,14 +16,17 @@ const ITEMS = [
 export function Marquee() {
   const row = [...ITEMS, ...ITEMS];
   return (
-    <div className="overflow-hidden border-y border-line bg-espresso py-4 text-cream">
+    <div className="border-line bg-espresso text-cream overflow-hidden border-y py-4">
       <motion.div
         className="flex w-max gap-12 whitespace-nowrap"
         animate={{ x: ["0%", "-50%"] }}
         transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
       >
         {row.map((item, i) => (
-          <span key={i} className="flex items-center gap-12 text-sm uppercase tracking-[0.3em]">
+          <span
+            key={i}
+            className="flex items-center gap-12 text-sm tracking-[0.3em] uppercase"
+          >
             {item}
             <span className="text-gold">✦</span>
           </span>

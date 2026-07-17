@@ -26,7 +26,7 @@ export function LoadingScreen() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-canvas"
+          className="bg-canvas fixed inset-0 z-[10000] flex flex-col items-center justify-center"
           initial={{ opacity: 1 }}
           exit={{
             clipPath: "inset(0 0 100% 0)",
@@ -40,13 +40,13 @@ export function LoadingScreen() {
             className="text-center"
           >
             <span className="eyebrow">Maison de Beauté</span>
-            <h1 className="mt-4 font-display text-6xl tracking-tight text-espresso md:text-8xl">
+            <h1 className="font-display text-espresso mt-4 text-6xl tracking-tight md:text-8xl">
               LUMIÈRE
             </h1>
           </motion.div>
-          <div className="mt-10 h-px w-48 overflow-hidden bg-line">
+          <div className="bg-line mt-10 h-px w-48 overflow-hidden">
             <motion.div
-              className="h-full gradient-gold"
+              className="gradient-gold h-full"
               initial={{ x: "-100%" }}
               animate={{ x: "0%" }}
               transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}

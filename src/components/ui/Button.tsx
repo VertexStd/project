@@ -12,7 +12,8 @@ const VARIANTS: Record<Variant, string> = {
     "bg-espresso text-cream hover:bg-cocoa focus-visible:bg-cocoa border border-espresso",
   secondary:
     "bg-transparent text-espresso border border-espresso/25 hover:border-espresso hover:bg-espresso/[0.03]",
-  ghost: "bg-transparent text-espresso hover:bg-espresso/[0.05] border border-transparent",
+  ghost:
+    "bg-transparent text-espresso hover:bg-espresso/[0.05] border border-transparent",
   gold: "gradient-gold text-espresso border border-transparent hover:brightness-105 shadow-soft",
   dark: "bg-espresso text-cream hover:bg-black border border-espresso",
 };
@@ -47,47 +48,52 @@ type ButtonAsLink = BaseProps & {
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 /** Polymorphic luxury button — renders as a link when `href` is provided. */
-export const Button = forwardRef<
-  HTMLButtonElement,
-  ButtonProps
->(function Button(props, ref) {
-  const {
-    variant = "primary",
-    size = "md",
-    className,
-    children,
-    fullWidth,
-  } = props;
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  function Button(props, ref) {
+    const {
+      variant = "primary",
+      size = "md",
+      className,
+      children,
+      fullWidth,
+    } = props;
 
-  const classes = cn(
-    baseClass,
-    VARIANTS[variant],
-    SIZES[size],
-    fullWidth && "w-full",
-    className,
-  );
-
-  if ("href" in props && props.href) {
-    const { href, target, rel, onClick } = props;
-    return (
-      <Link href={href} target={target} rel={rel} onClick={onClick} className={classes}>
-        {children}
-      </Link>
+    const classes = cn(
+      baseClass,
+      VARIANTS[variant],
+      SIZES[size],
+      fullWidth && "w-full",
+      className,
     );
-  }
 
-  const {
-    type = "button",
-    variant: _v,
-    size: _s,
-    className: _c,
-    children: _ch,
-    fullWidth: _fw,
-    ...rest
-  } = props as ButtonAsButton;
-  return (
-    <button ref={ref} type={type} className={classes} {...rest}>
-      {children}
-    </button>
-  );
-});
+    if ("href" in props && props.href) {
+      const { href, target, rel, onClick } = props;
+      return (
+        <Link
+          href={href}
+          target={target}
+          rel={rel}
+          onClick={onClick}
+          className={classes}
+        >
+          {children}
+        </Link>
+      );
+    }
+
+    const {
+      type = "button",
+      variant: _v,
+      size: _s,
+      className: _c,
+      children: _ch,
+      fullWidth: _fw,
+      ...rest
+    } = props as ButtonAsButton;
+    return (
+      <button ref={ref} type={type} className={classes} {...rest}>
+        {children}
+      </button>
+    );
+  },
+);

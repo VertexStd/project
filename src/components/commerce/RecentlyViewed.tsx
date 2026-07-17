@@ -20,7 +20,10 @@ export function RecentlyViewed({ excludeId }: { excludeId?: string }) {
       <div className="container-lux">
         <SectionHeader eyebrow="Continue browsing" title="Recently viewed" />
         <div className="mt-12">
-          <ProductRail products={products} ariaLabel="Recently viewed products" />
+          <ProductRail
+            products={products}
+            ariaLabel="Recently viewed products"
+          />
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { PRODUCTS } from "@/lib/products";
-import { EditorialMedia, motifForCategory } from "@/components/ui/EditorialMedia";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { useUI } from "@/components/providers/UIProvider";
 import { backdrop } from "@/animations/variants";
 import { formatPrice } from "@/lib/utils";
@@ -40,24 +40,29 @@ export function SearchOverlay() {
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[200]" role="dialog" aria-modal="true" aria-label="Search">
+        <div
+          className="fixed inset-0 z-[200]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search"
+        >
           <motion.div
             variants={backdrop}
             initial="hidden"
             animate="visible"
             exit="exit"
             onClick={close}
-            className="absolute inset-0 bg-espresso/40 backdrop-blur-sm"
+            className="bg-espresso/40 absolute inset-0 backdrop-blur-sm"
           />
           <motion.div
             initial={{ y: -30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -30, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-0 top-0 bg-cream shadow-lift"
+            className="bg-cream shadow-lift absolute inset-x-0 top-0"
           >
             <div className="container-lux py-6">
-              <div className="flex items-center gap-4 border-b border-espresso/20 pb-4">
+              <div className="border-espresso/20 flex items-center gap-4 border-b pb-4">
                 <Search size={22} className="text-taupe" />
                 <input
                   ref={inputRef}
@@ -66,7 +71,7 @@ export function SearchOverlay() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search products, ingredients, concerns…"
                   aria-label="Search"
-                  className="w-full bg-transparent font-display text-2xl text-espresso placeholder:text-taupe focus:outline-none md:text-3xl"
+                  className="font-display text-espresso placeholder:text-taupe w-full bg-transparent text-2xl focus:outline-none md:text-3xl"
                 />
                 <button type="button" onClick={close} aria-label="Close search">
                   <X size={24} />
@@ -83,7 +88,7 @@ export function SearchOverlay() {
                           key={term}
                           type="button"
                           onClick={() => setQuery(term)}
-                          className="rounded-full border border-line px-4 py-2 text-sm text-cocoa transition-colors hover:border-espresso hover:text-espresso"
+                          className="border-line text-cocoa hover:border-espresso hover:text-espresso rounded-full border px-4 py-2 text-sm transition-colors"
                         >
                           {term}
                         </button>
@@ -91,7 +96,7 @@ export function SearchOverlay() {
                     </div>
                   </div>
                 ) : results.length === 0 ? (
-                  <p className="text-center text-taupe">
+                  <p className="text-taupe text-center">
                     No results for &ldquo;{query}&rdquo;. Try a different term.
                   </p>
                 ) : (
@@ -101,21 +106,25 @@ export function SearchOverlay() {
                         <Link
                           href={`/product/${product.slug}`}
                           onClick={close}
-                          className="flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-sand/60"
+                          className="hover:bg-sand/60 flex items-center gap-4 rounded-lg p-3 transition-colors"
                         >
                           <div className="h-16 w-14 shrink-0 overflow-hidden rounded-md">
-                            <EditorialMedia
+                            <ProductImage
                               seed={product.slug}
-                              motif={motifForCategory(product.category)}
+                              alt={product.name}
                               className="h-full w-full"
                               rounded={false}
                             />
                           </div>
                           <div className="flex-1">
-                            <p className="font-display text-lg text-espresso">{product.name}</p>
-                            <p className="text-sm text-taupe">{product.subtitle}</p>
+                            <p className="font-display text-espresso text-lg">
+                              {product.name}
+                            </p>
+                            <p className="text-taupe text-sm">
+                              {product.subtitle}
+                            </p>
                           </div>
-                          <span className="text-sm font-medium text-espresso">
+                          <span className="text-espresso text-sm font-medium">
                             {formatPrice(product.price)}
                           </span>
                         </Link>

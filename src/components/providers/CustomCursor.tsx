@@ -14,7 +14,9 @@ export function CustomCursor() {
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (!fine || reduced) return;
     setEnabled(true);
 
@@ -61,11 +63,11 @@ export function CustomCursor() {
       <div
         ref={ringRef}
         data-hover="false"
-        className="fixed left-0 top-0 h-9 w-9 rounded-full border border-gold/60 transition-[width,height,opacity] duration-300 data-[hover=true]:scale-150 data-[hover=true]:border-gold data-[hover=true]:bg-gold/5"
+        className="border-gold/60 data-[hover=true]:border-gold data-[hover=true]:bg-gold/5 fixed top-0 left-0 h-9 w-9 rounded-full border transition-[width,height,opacity] duration-300 data-[hover=true]:scale-150"
       />
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-espresso"
+        className="bg-espresso fixed top-0 left-0 h-1.5 w-1.5 rounded-full"
       />
     </div>
   );

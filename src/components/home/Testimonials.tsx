@@ -7,18 +7,28 @@ import { Rating } from "@/components/ui/Rating";
 
 const QUOTES = [
   {
-    body: "The Luminous Silk foundation genuinely looks like my skin, only better. I've worn it every day for a year — nothing else compares.",
-    author: "Vogue Beauty Editor",
+    body: "The texture melts into skin and never settles into fine lines. It photographs beautifully and feels weightless through a full day.",
+    author: "Sarah A.",
     rating: 5,
   },
   {
-    body: "Midnight Renewal transformed my texture in a month. It's the rare retinal that my sensitive skin actually tolerates.",
-    author: "Dr. Elise M., Dermatologist",
+    body: "It's really a wonderful product — the best foundation I have ever used. My skin looks healthier, not just covered.",
+    author: "Fozia S.",
     rating: 5,
   },
   {
-    body: "Finding my exact shade online used to be impossible. The AI Shade Finder nailed it on the first try — confidence score and all.",
-    author: "Amara T., verified client",
+    body: "A friend recommended LUMIÈRE and it was my best decision. The base covers beautifully and looks completely natural.",
+    author: "Khadija S.",
+    rating: 5,
+  },
+  {
+    body: "I love every product, especially the liner and mascara — smooth on the eyes, no stretching, no hard lashes. Just amazing.",
+    author: "Bushra I.",
+    rating: 5,
+  },
+  {
+    body: "Absolutely love the formula. It is the best I've applied, leaving all the high-end brands far behind. Kudos to the house.",
+    author: "Minahil N.",
     rating: 5,
   },
 ];
@@ -29,7 +39,7 @@ export function Testimonials() {
 
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <Quote size={40} className="mx-auto text-gold" strokeWidth={1} />
+      <Quote size={40} className="text-gold mx-auto" strokeWidth={1} />
       <AnimatePresence mode="wait">
         <motion.blockquote
           key={index}
@@ -39,13 +49,13 @@ export function Testimonials() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8"
         >
-          <p className="text-balance font-display text-3xl leading-snug text-espresso md:text-4xl">
-            “{active.body}”
+          <p className="font-display text-espresso text-2xl leading-snug text-balance md:text-3xl">
+            &ldquo;{active.body}&rdquo;
           </p>
           <footer className="mt-8 flex flex-col items-center gap-3">
             <Rating value={active.rating} showValue={false} size={16} />
-            <cite className="text-xs uppercase not-italic tracking-[0.25em] text-taupe">
-              {active.author}
+            <cite className="text-taupe text-xs tracking-[0.25em] uppercase not-italic">
+              — {active.author}
             </cite>
           </footer>
         </motion.blockquote>
@@ -59,7 +69,7 @@ export function Testimonials() {
             aria-label={`View testimonial ${i + 1}`}
             aria-current={i === index}
             className={`h-1.5 rounded-full transition-all duration-500 ${
-              i === index ? "w-8 bg-espresso" : "w-1.5 bg-nude"
+              i === index ? "bg-espresso w-8" : "bg-nude w-1.5"
             }`}
           />
         ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Camera, Download, Share2, Sparkles, Upload } from "lucide-react";
@@ -66,22 +66,94 @@ const FEATURE_TO_PRODUCT: Record<Feature, string> = {
 export function VirtualTryOn() {
   const [feature, setFeature] = useState<Feature>("lips");
   const [intensity, setIntensity] = useState(0.85);
-  const [selected, setSelected] = useState<Record<Feature, string | undefined>>({
-    lips: "#a85c54",
-    foundation: undefined,
-    blush: undefined,
-    eyeshadow: undefined,
-    eyeliner: undefined,
-  });
+  const [selected, setSelected] = useState<Record<Feature, string | undefined>>(
+    {
+      lips: "#a85c54",
+      foundation: undefined,
+      blush: undefined,
+      eyeshadow: undefined,
+      eyeliner: undefined,
+    },
+  );
+  const [userPhoto, setUserPhoto] = useState<string | null>(null);
+  const [cameraMode, setCameraMode] = useState(false);
 
-  const activeProduct = PRODUCTS.find((p) => p.slug === FEATURE_TO_PRODUCT[feature]);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+
+  const activeProduct = PRODUCTS.find(
+    (p) => p.slug === FEATURE_TO_PRODUCT[feature],
+  );
+
+  useEffect(() => {
+    return () => stopCamera();
+  }, []);
+
+  function stopCamera() {
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+    setCameraMode(false);
+  }
+
+  async function startCamera() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user" },
+        audio: false,
+      });
+      streamRef.current = stream;
+      setCameraMode(true);
+      setTimeout(async () => {
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          await videoRef.current.play();
+        }
+      }, 50);
+    } catch {
+      alert(
+        "Camera access was denied. Please allow camera permission or upload a photo instead.",
+      );
+    }
+  }
+
+  function onFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    stopCamera();
+    setUserPhoto(URL.createObjectURL(file));
+    e.target.value = "";
+  }
+
+  function captureFromCamera() {
+    const video = videoRef.current;
+    if (!video) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth || 640;
+    canvas.height = video.videoHeight || 480;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(video, 0, 0);
+    setUserPhoto(canvas.toDataURL("image/jpeg", 0.92));
+    stopCamera();
+  }
+
+  function downloadLook() {
+    if (!userPhoto) return;
+    const a = document.createElement("a");
+    a.href = userPhoto;
+    a.download = "lumiere-look.jpg";
+    a.click();
+  }
 
   return (
-    <div className="container-lux pb-24 pt-36">
+    <div className="container-lux pt-36 pb-24">
       <div className="mx-auto max-w-3xl text-center">
         <span className="eyebrow">Virtual Atelier</span>
-        <h1 className="mt-4 font-display text-5xl text-espresso md:text-6xl">Virtual Try-On</h1>
-        <p className="mt-4 text-taupe">
+        <h1 className="font-display text-foreground mt-4 text-5xl md:text-6xl">
+          Virtual Try-On
+        </h1>
+        <p className="text-muted-foreground mt-4">
           Preview lip, cheek, and eye color live. Upload a selfie or use your
           camera to see every look on you — AR-ready.
         </p>
@@ -89,68 +161,128 @@ export function VirtualTryOn() {
 
       <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_360px]">
         {/* Stage */}
-        <div className="relative overflow-hidden rounded-lg border border-line bg-cream">
+        <div className="border-line bg-surface relative overflow-hidden rounded-lg border">
           <div className="aspect-[4/5] w-full sm:aspect-[16/11]">
-            <FaceCanvas
-              foundation={selected.foundation}
-              lips={selected.lips}
-              blush={selected.blush}
-              eyeshadow={selected.eyeshadow}
-              eyeliner={selected.eyeliner}
-              intensity={intensity}
-            />
+            {cameraMode ? (
+              <video
+                ref={videoRef}
+                playsInline
+                muted
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <FaceCanvas
+                foundation={selected.foundation}
+                lips={selected.lips}
+                blush={selected.blush}
+                eyeshadow={selected.eyeshadow}
+                eyeliner={selected.eyeliner}
+                intensity={intensity}
+                photoSrc={userPhoto}
+              />
+            )}
           </div>
 
-          {/* Live badge */}
-          <span className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-espresso/85 px-3 py-1.5 text-[0.6rem] uppercase tracking-wider text-cream backdrop-blur">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" /> Live preview
+          <span className="bg-espresso/85 text-cream absolute top-4 left-4 flex items-center gap-2 rounded-full px-3 py-1.5 text-[0.6rem] tracking-wider uppercase backdrop-blur">
+            <span className="bg-success h-1.5 w-1.5 animate-pulse rounded-full" />
+            Live preview
           </span>
 
-          {/* Source controls */}
+          {/* Upload / camera controls */}
           <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
-            <button type="button" className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2 text-xs text-espresso shadow-soft backdrop-blur transition-colors hover:bg-cream">
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="bg-surface/90 text-foreground shadow-soft hover:bg-surface flex items-center gap-2 rounded-full px-4 py-2 text-xs backdrop-blur transition-colors"
+            >
               <Upload size={14} /> Upload
             </button>
-            <button type="button" className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-2 text-xs text-espresso shadow-soft backdrop-blur transition-colors hover:bg-cream">
-              <Camera size={14} /> Camera
-            </button>
+            {cameraMode ? (
+              <button
+                type="button"
+                onClick={captureFromCamera}
+                className="bg-espresso text-cream shadow-soft flex items-center gap-2 rounded-full px-4 py-2 text-xs transition-colors"
+              >
+                <Camera size={14} /> Capture
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={startCamera}
+                className="bg-surface/90 text-foreground shadow-soft hover:bg-surface flex items-center gap-2 rounded-full px-4 py-2 text-xs backdrop-blur transition-colors"
+              >
+                <Camera size={14} /> Camera
+              </button>
+            )}
+            {userPhoto && !cameraMode && (
+              <button
+                type="button"
+                onClick={() => setUserPhoto(null)}
+                className="bg-surface/90 text-muted-foreground shadow-soft hover:text-foreground rounded-full px-4 py-2 text-xs backdrop-blur transition-colors"
+              >
+                Reset
+              </button>
+            )}
           </div>
 
-          {/* Save / share */}
-          <div className="absolute right-4 top-4 flex gap-2">
-            <button type="button" aria-label="Download look" className="flex h-9 w-9 items-center justify-center rounded-full bg-cream/90 text-cocoa backdrop-blur transition-colors hover:text-espresso">
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            onChange={onFileUpload}
+            className="hidden"
+            aria-label="Upload a selfie for virtual try-on"
+          />
+
+          <div className="absolute top-4 right-4 flex gap-2">
+            <button
+              type="button"
+              onClick={downloadLook}
+              disabled={!userPhoto}
+              aria-label="Download look"
+              className="bg-surface/90 text-muted-foreground hover:text-foreground disabled:opacity-40 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur transition-colors"
+            >
               <Download size={16} />
             </button>
-            <button type="button" aria-label="Share look" className="flex h-9 w-9 items-center justify-center rounded-full bg-cream/90 text-cocoa backdrop-blur transition-colors hover:text-espresso">
+            <button
+              type="button"
+              aria-label="Share look"
+              className="bg-surface/90 text-muted-foreground hover:text-foreground flex h-9 w-9 items-center justify-center rounded-full backdrop-blur transition-colors"
+            >
               <Share2 size={16} />
             </button>
           </div>
         </div>
 
         {/* Controls */}
-        <div className="rounded-lg border border-line bg-cream p-6">
-          {/* Feature tabs */}
+        <div className="border-line bg-surface rounded-lg border p-6">
           <div className="no-scrollbar flex gap-2 overflow-x-auto">
             {FEATURES.map((f) => (
               <button
                 key={f.key}
                 type="button"
                 onClick={() => setFeature(f.key)}
-                className={cn("filter-chip whitespace-nowrap", feature === f.key && "filter-chip-active")}
+                className={cn(
+                  "filter-chip whitespace-nowrap",
+                  feature === f.key && "filter-chip-active",
+                )}
               >
                 {f.label}
               </button>
             ))}
           </div>
 
-          {/* Swatches */}
           <div className="mt-8">
             <div className="flex items-center justify-between">
-              <p className="text-[0.7rem] uppercase tracking-[0.2em] text-cocoa">Shade</p>
+              <p className="text-muted-foreground text-[0.7rem] tracking-[0.2em] uppercase">
+                Shade
+              </p>
               <button
                 type="button"
-                onClick={() => setSelected((prev) => ({ ...prev, [feature]: undefined }))}
-                className="text-[0.65rem] uppercase tracking-wider text-taupe hover:text-espresso"
+                onClick={() =>
+                  setSelected((prev) => ({ ...prev, [feature]: undefined }))
+                }
+                className="text-muted-foreground hover:text-foreground text-[0.65rem] tracking-wider uppercase"
               >
                 Clear
               </button>
@@ -162,25 +294,33 @@ export function VirtualTryOn() {
                   <button
                     key={shade.hex}
                     type="button"
-                    onClick={() => setSelected((prev) => ({ ...prev, [feature]: shade.hex }))}
+                    onClick={() =>
+                      setSelected((prev) => ({ ...prev, [feature]: shade.hex }))
+                    }
                     className={cn(
                       "flex flex-col items-center gap-2 rounded-lg border p-3 transition-all",
-                      active ? "border-espresso" : "border-line hover:border-cocoa",
+                      active
+                        ? "border-espresso dark:border-gold"
+                        : "border-line hover:border-cocoa",
                     )}
                   >
-                    <span className="h-8 w-8 rounded-full ring-1 ring-black/5" style={{ background: shade.hex }} />
-                    <span className="text-[0.65rem] text-cocoa">{shade.name}</span>
+                    <span
+                      className="h-8 w-8 rounded-full ring-1 ring-black/5"
+                      style={{ background: shade.hex }}
+                    />
+                    <span className="text-muted-foreground text-[0.65rem]">
+                      {shade.name}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Intensity */}
           <div className="mt-8">
-            <div className="flex items-center justify-between text-[0.7rem] uppercase tracking-[0.2em] text-cocoa">
+            <div className="text-muted-foreground flex items-center justify-between text-[0.7rem] tracking-[0.2em] uppercase">
               <span>Intensity</span>
-              <span className="text-taupe">{Math.round(intensity * 100)}%</span>
+              <span>{Math.round(intensity * 100)}%</span>
             </div>
             <input
               type="range"
@@ -189,29 +329,40 @@ export function VirtualTryOn() {
               step={0.05}
               value={intensity}
               onChange={(e) => setIntensity(Number(e.target.value))}
-              className="mt-3 w-full accent-espresso"
+              className="accent-espresso mt-3 w-full"
               aria-label="Intensity"
             />
           </div>
 
-          {/* Linked product */}
           {activeProduct && (
-            <div className="mt-8 rounded-lg bg-canvas p-4">
-              <p className="text-xs uppercase tracking-wider text-taupe">Shop this</p>
+            <div className="bg-canvas mt-8 rounded-lg p-4">
+              <p className="text-muted-foreground text-xs tracking-wider uppercase">
+                Shop this
+              </p>
               <div className="mt-2 flex items-center justify-between gap-3">
-                <Link href={`/product/${activeProduct.slug}`} className="font-display text-lg text-espresso link-underline">
+                <Link
+                  href={`/product/${activeProduct.slug}`}
+                  className="font-display text-foreground link-underline text-lg"
+                >
                   {activeProduct.name}
                 </Link>
-                <Button href={`/product/${activeProduct.slug}`} variant="dark" size="sm">
+                <Button
+                  href={`/product/${activeProduct.slug}`}
+                  variant="dark"
+                  size="sm"
+                >
                   View
                 </Button>
               </div>
             </div>
           )}
 
-          <div className="mt-6 flex items-start gap-2 rounded-lg border border-gold/30 bg-gold/5 p-3 text-xs text-cocoa">
-            <Sparkles size={14} className="mt-0.5 shrink-0 text-gold" />
-            <p>Full AR face-tracking connects here — the interface is production-ready.</p>
+          <div className="border-gold/30 bg-gold/5 text-muted-foreground mt-6 flex items-start gap-2 rounded-lg border p-3 text-xs">
+            <Sparkles size={14} className="text-gold mt-0.5 shrink-0" />
+            <p>
+              Upload a selfie or use your camera, then pick shades to preview
+              makeup on your photo in real time.
+            </p>
           </div>
         </div>
       </div>
@@ -221,10 +372,37 @@ export function VirtualTryOn() {
         <p className="eyebrow">Curated looks</p>
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {[
-            { name: "Soft Glam", lips: "#a85c54", blush: "#d98a8f", eyeshadow: "#c98f78", eyeliner: "#3a2418", foundation: "#e3bb96" },
-            { name: "Bold Classic", lips: "#9c1f2b", blush: "#c06a4f", eyeshadow: "#9c6b3f", eyeliner: "#1c1712", foundation: "#d3a074" },
-            { name: "Fresh Nude", lips: "#c98d7f", blush: "#e0a0a0", eyeshadow: "#d9b88f", foundation: "#eccdaf" },
-            { name: "Sultry Plum", lips: "#6e1f2c", blush: "#c06a4f", eyeshadow: "#6e4a5e", eyeliner: "#1c1712", foundation: "#bd8452" },
+            {
+              name: "Soft Glam",
+              lips: "#a85c54",
+              blush: "#d98a8f",
+              eyeshadow: "#c98f78",
+              eyeliner: "#3a2418",
+              foundation: "#e3bb96",
+            },
+            {
+              name: "Bold Classic",
+              lips: "#9c1f2b",
+              blush: "#c06a4f",
+              eyeshadow: "#9c6b3f",
+              eyeliner: "#1c1712",
+              foundation: "#d3a074",
+            },
+            {
+              name: "Fresh Nude",
+              lips: "#c98d7f",
+              blush: "#e0a0a0",
+              eyeshadow: "#d9b88f",
+              foundation: "#eccdaf",
+            },
+            {
+              name: "Sultry Plum",
+              lips: "#6e1f2c",
+              blush: "#c06a4f",
+              eyeshadow: "#6e4a5e",
+              eyeliner: "#1c1712",
+              foundation: "#bd8452",
+            },
           ].map((look) => (
             <motion.button
               key={look.name}
@@ -239,12 +417,14 @@ export function VirtualTryOn() {
                   foundation: look.foundation,
                 })
               }
-              className="overflow-hidden rounded-lg border border-line bg-cream text-left"
+              className="border-line bg-surface overflow-hidden rounded-lg border text-left"
             >
               <div className="aspect-square">
-                <FaceCanvas {...look} intensity={0.9} />
+                <FaceCanvas {...look} intensity={0.9} photoSrc={userPhoto} />
               </div>
-              <p className="px-4 py-3 font-display text-lg text-espresso">{look.name}</p>
+              <p className="font-display text-foreground px-4 py-3 text-lg">
+                {look.name}
+              </p>
             </motion.button>
           ))}
         </div>

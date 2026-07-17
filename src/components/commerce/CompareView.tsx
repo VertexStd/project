@@ -4,26 +4,63 @@ import Link from "next/link";
 import { Check, Minus, X } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { getProductById } from "@/lib/products";
-import { EditorialMedia, motifForCategory } from "@/components/ui/EditorialMedia";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { Rating } from "@/components/ui/Rating";
 import { Button } from "@/components/ui/Button";
 import { formatPrice } from "@/lib/utils";
 
-const ROWS: { label: string; render: (p: NonNullable<ReturnType<typeof getProductById>>) => React.ReactNode }[] = [
+const ROWS: {
+  label: string;
+  render: (
+    p: NonNullable<ReturnType<typeof getProductById>>,
+  ) => React.ReactNode;
+}[] = [
   { label: "Price", render: (p) => formatPrice(p.price) },
-  { label: "Rating", render: (p) => <Rating value={p.rating} count={p.reviewCount} size={12} /> },
+  {
+    label: "Rating",
+    render: (p) => <Rating value={p.rating} count={p.reviewCount} size={12} />,
+  },
   { label: "Collection", render: (p) => p.collection },
-  { label: "Finish", render: (p) => (p.finish ? <span className="capitalize">{p.finish}</span> : <Minus size={14} className="mx-auto text-taupe" />) },
-  { label: "Coverage", render: (p) => (p.coverage ? <span className="capitalize">{p.coverage}</span> : <Minus size={14} className="mx-auto text-taupe" />) },
-  { label: "Shades", render: (p) => (p.shades ? `${p.shades.length}` : <Minus size={14} className="mx-auto text-taupe" />) },
-  { label: "Best for", render: (p) => <span className="capitalize">{p.suitableFor.slice(0, 3).join(", ")}</span> },
+  {
+    label: "Finish",
+    render: (p) =>
+      p.finish ? (
+        <span className="capitalize">{p.finish}</span>
+      ) : (
+        <Minus size={14} className="text-taupe mx-auto" />
+      ),
+  },
+  {
+    label: "Coverage",
+    render: (p) =>
+      p.coverage ? (
+        <span className="capitalize">{p.coverage}</span>
+      ) : (
+        <Minus size={14} className="text-taupe mx-auto" />
+      ),
+  },
+  {
+    label: "Shades",
+    render: (p) =>
+      p.shades ? (
+        `${p.shades.length}`
+      ) : (
+        <Minus size={14} className="text-taupe mx-auto" />
+      ),
+  },
+  {
+    label: "Best for",
+    render: (p) => (
+      <span className="capitalize">{p.suitableFor.slice(0, 3).join(", ")}</span>
+    ),
+  },
   {
     label: "Vegan",
     render: (p) =>
       p.badges.some((b) => b.toLowerCase().includes("vegan")) ? (
-        <Check size={16} className="mx-auto text-success" />
+        <Check size={16} className="text-success mx-auto" />
       ) : (
-        <Minus size={14} className="mx-auto text-taupe" />
+        <Minus size={14} className="text-taupe mx-auto" />
       ),
   },
 ];
@@ -35,18 +72,28 @@ export function CompareView() {
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
-    <div className="container-lux pb-24 pt-36">
-      <div className="border-b border-line pb-8">
+    <div className="container-lux pt-36 pb-24">
+      <div className="border-line border-b pb-8">
         <span className="eyebrow">Side by side</span>
-        <h1 className="mt-4 font-display text-5xl text-espresso md:text-6xl">Compare</h1>
-        <p className="mt-3 text-taupe">Up to four products, compared at a glance.</p>
+        <h1 className="font-display text-espresso mt-4 text-5xl md:text-6xl">
+          Compare
+        </h1>
+        <p className="text-taupe mt-3">
+          Up to four products, compared at a glance.
+        </p>
       </div>
 
       {!hydrated ? null : products.length === 0 ? (
         <div className="flex min-h-[40vh] flex-col items-center justify-center gap-5 text-center">
-          <p className="font-display text-3xl text-espresso">Nothing to compare yet</p>
-          <p className="max-w-sm text-taupe">Add products to compare from any product page.</p>
-          <Button href="/shop" variant="dark">Browse products</Button>
+          <p className="font-display text-espresso text-3xl">
+            Nothing to compare yet
+          </p>
+          <p className="text-taupe max-w-sm">
+            Add products to compare from any product page.
+          </p>
+          <Button href="/shop" variant="dark">
+            Browse products
+          </Button>
         </div>
       ) : (
         <div className="mt-10 overflow-x-auto">
@@ -61,14 +108,24 @@ export function CompareView() {
                         type="button"
                         onClick={() => toggleCompare(p.id)}
                         aria-label={`Remove ${p.name}`}
-                        className="absolute right-1 top-1 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-cream/90 text-cocoa"
+                        className="bg-cream/90 text-cocoa absolute top-1 right-1 z-10 flex h-7 w-7 items-center justify-center rounded-full"
                       >
                         <X size={14} />
                       </button>
-                      <Link href={`/product/${p.slug}`} className="block aspect-[4/5] overflow-hidden rounded-lg">
-                        <EditorialMedia seed={p.slug} motif={motifForCategory(p.category)} className="h-full w-full" rounded={false} />
+                      <Link
+                        href={`/product/${p.slug}`}
+                        className="block aspect-[4/5] overflow-hidden rounded-lg"
+                      >
+                        <ProductImage
+                          seed={p.slug}
+                          alt={p.name}
+                          className="h-full w-full"
+                          rounded={false}
+                        />
                       </Link>
-                      <p className="mt-3 font-display text-lg leading-tight text-espresso">{p.name}</p>
+                      <p className="font-display text-espresso mt-3 text-lg leading-tight">
+                        {p.name}
+                      </p>
                     </div>
                   </th>
                 ))}
@@ -76,23 +133,35 @@ export function CompareView() {
             </thead>
             <tbody>
               {ROWS.map((row) => (
-                <tr key={row.label} className="border-t border-line">
-                  <th scope="row" className="p-3 text-left text-[0.7rem] uppercase tracking-[0.15em] text-taupe">
+                <tr key={row.label} className="border-line border-t">
+                  <th
+                    scope="row"
+                    className="text-taupe p-3 text-left text-[0.7rem] tracking-[0.15em] uppercase"
+                  >
                     {row.label}
                   </th>
                   {products.map((p) => (
-                    <td key={p.id} className="p-3 text-center text-sm text-cocoa">
+                    <td
+                      key={p.id}
+                      className="text-cocoa p-3 text-center text-sm"
+                    >
                       <div className="flex justify-center">{row.render(p)}</div>
                     </td>
                   ))}
                 </tr>
               ))}
-              <tr className="border-t border-line">
+              <tr className="border-line border-t">
                 <th scope="row" />
                 {products.map((p) => (
                   <td key={p.id} className="p-3">
                     <Button
-                      onClick={() => addToCart({ productId: p.id, shadeId: p.shades?.[0]?.id, quantity: 1 })}
+                      onClick={() =>
+                        addToCart({
+                          productId: p.id,
+                          shadeId: p.shades?.[0]?.id,
+                          quantity: 1,
+                        })
+                      }
                       variant="dark"
                       size="sm"
                       fullWidth

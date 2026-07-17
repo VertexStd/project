@@ -56,14 +56,18 @@ export function ExperienceSection() {
           <motion.div
             whileHover={{ y: -6 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="group flex h-full flex-col rounded-lg border border-line bg-cream p-7 transition-colors hover:border-gold/50"
+            className="group border-line bg-cream hover:border-gold/50 flex h-full flex-col rounded-lg border p-7 transition-colors"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-champagne/60 text-cocoa transition-colors group-hover:gradient-gold group-hover:text-espresso">
+            <span className="bg-champagne/60 text-cocoa group-hover:gradient-gold group-hover:text-espresso flex h-12 w-12 items-center justify-center rounded-full transition-colors">
               <Icon size={22} />
             </span>
-            <h3 className="mt-6 font-display text-2xl text-espresso">{exp.title}</h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-taupe">{exp.copy}</p>
-            <span className="mt-6 text-[0.7rem] uppercase tracking-[0.2em] text-gold">
+            <h3 className="font-display text-espresso mt-6 text-2xl">
+              {exp.title}
+            </h3>
+            <p className="text-taupe mt-3 flex-1 text-sm leading-relaxed">
+              {exp.copy}
+            </p>
+            <span className="text-gold mt-6 text-[0.7rem] tracking-[0.2em] uppercase">
               {exp.cta} →
             </span>
           </motion.div>

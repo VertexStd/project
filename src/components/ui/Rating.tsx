@@ -27,8 +27,16 @@ export function Rating({
         {Array.from({ length: 5 }).map((_, i) => {
           const fill = Math.max(0, Math.min(1, value - i));
           return (
-            <span key={i} className="relative inline-block" style={{ width: size, height: size }}>
-              <Star size={size} className="absolute inset-0 text-nude" strokeWidth={1.5} />
+            <span
+              key={i}
+              className="relative inline-block"
+              style={{ width: size, height: size }}
+            >
+              <Star
+                size={size}
+                className="text-nude absolute inset-0"
+                strokeWidth={1.5}
+              />
               <span
                 className="absolute inset-0 overflow-hidden"
                 style={{ width: `${fill * 100}%` }}
@@ -45,7 +53,7 @@ export function Rating({
         })}
       </div>
       {showValue && (
-        <span className="text-xs text-taupe">
+        <span className="text-taupe text-xs">
           {rounded.toFixed(1)}
           {count !== undefined && (
             <span className="text-taupe/70"> ({count.toLocaleString()})</span>

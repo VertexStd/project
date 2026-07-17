@@ -31,7 +31,14 @@ export const FAQS = [
   },
 ];
 
-export const POLICIES: Record<string, { title: string; eyebrow: string; sections: { heading: string; body: string }[] }> = {
+export const POLICIES: Record<
+  string,
+  {
+    title: string;
+    eyebrow: string;
+    sections: { heading: string; body: string }[];
+  }
+> = {
   privacy: {
     title: "Privacy Policy",
     eyebrow: "Your trust",

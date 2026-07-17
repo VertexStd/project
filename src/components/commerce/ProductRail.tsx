@@ -11,13 +11,19 @@ interface ProductRailProps {
 }
 
 /** Horizontally-scrollable product rail with arrow controls. */
-export function ProductRail({ products, ariaLabel = "Products" }: ProductRailProps) {
+export function ProductRail({
+  products,
+  ariaLabel = "Products",
+}: ProductRailProps) {
   const trackRef = useRef<HTMLUListElement>(null);
 
   function scrollBy(direction: 1 | -1) {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * (el.clientWidth * 0.8), behavior: "smooth" });
+    el.scrollBy({
+      left: direction * (el.clientWidth * 0.8),
+      behavior: "smooth",
+    });
   }
 
   return (
@@ -27,7 +33,7 @@ export function ProductRail({ products, ariaLabel = "Products" }: ProductRailPro
           type="button"
           onClick={() => scrollBy(-1)}
           aria-label="Scroll left"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-cocoa transition-colors hover:border-espresso hover:text-espresso"
+          className="border-line text-cocoa hover:border-espresso hover:text-espresso flex h-10 w-10 items-center justify-center rounded-full border transition-colors"
         >
           <ChevronLeft size={18} />
         </button>
@@ -35,7 +41,7 @@ export function ProductRail({ products, ariaLabel = "Products" }: ProductRailPro
           type="button"
           onClick={() => scrollBy(1)}
           aria-label="Scroll right"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-cocoa transition-colors hover:border-espresso hover:text-espresso"
+          className="border-line text-cocoa hover:border-espresso hover:text-espresso flex h-10 w-10 items-center justify-center rounded-full border transition-colors"
         >
           <ChevronRight size={18} />
         </button>

@@ -5,14 +5,21 @@ import type { Undertone } from "@/types";
  * region of skin, derive a depth (1–10) and undertone. No data leaves the
  * browser — the analysis runs entirely on a canvas sample.
  */
-export function analyzeRgb(r: number, g: number, b: number): {
+export function analyzeRgb(
+  r: number,
+  g: number,
+  b: number,
+): {
   depth: number;
   undertone: Undertone;
   hex: string;
 } {
   // Perceived luminance (Rec. 709) maps to depth: brighter → fairer.
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  const depth = Math.max(1, Math.min(10, Math.round(((255 - luminance) / 255) * 9 + 1)));
+  const depth = Math.max(
+    1,
+    Math.min(10, Math.round(((255 - luminance) / 255) * 9 + 1)),
+  );
 
   // Undertone from the balance of warm (red/yellow) vs cool (blue) channels.
   const warmth = (r + g) / 2 - b;

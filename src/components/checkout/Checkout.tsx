@@ -6,20 +6,46 @@ import { motion } from "framer-motion";
 import { Check, Lock, ShieldCheck, Tag } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { getProductById } from "@/lib/products";
-import { EditorialMedia, motifForCategory } from "@/components/ui/EditorialMedia";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { Button } from "@/components/ui/Button";
 import { cn, estimateDeliveryDate, formatPrice } from "@/lib/utils";
 
 const SHIPPING_OPTIONS = [
-  { id: "standard", label: "Standard", detail: "2–4 business days", price: 0, days: 4 },
-  { id: "express", label: "Express", detail: "1–2 business days", price: 12, days: 2 },
-  { id: "priority", label: "Priority Overnight", detail: "Next business day", price: 24, days: 1 },
+  {
+    id: "standard",
+    label: "Standard",
+    detail: "2–4 business days",
+    price: 0,
+    days: 4,
+  },
+  {
+    id: "express",
+    label: "Express",
+    detail: "1–2 business days",
+    price: 12,
+    days: 2,
+  },
+  {
+    id: "priority",
+    label: "Priority Overnight",
+    detail: "Next business day",
+    price: 24,
+    days: 1,
+  },
 ];
 
 const EXPRESS = ["Apple Pay", "Google Pay", "PayPal", "Shop Pay"];
 
 export function Checkout() {
-  const { cart, cartSubtotal, discount, promoCode, applyPromo, clearCart, addPoints } = useStore();
+  const {
+    cart,
+    cartSubtotal,
+    discount,
+    promoCode,
+    applyPromo,
+    clearCart,
+    addPoints,
+  } = useStore();
   const [shipping, setShipping] = useState(SHIPPING_OPTIONS[0]);
   const [promoInput, setPromoInput] = useState("");
   const [promoError, setPromoError] = useState(false);
@@ -30,7 +56,10 @@ export function Checkout() {
     .map((line) => ({ line, product: getProductById(line.productId) }))
     .filter((x) => x.product);
 
-  const giftWrapTotal = cart.reduce((sum, l) => sum + (l.giftWrap ? 6 * l.quantity : 0), 0);
+  const giftWrapTotal = cart.reduce(
+    (sum, l) => sum + (l.giftWrap ? 6 * l.quantity : 0),
+    0,
+  );
   const taxable = cartSubtotal - discount;
   const tax = Math.max(0, taxable) * 0.0825;
   const total = Math.max(0, taxable) + shipping.price + tax;
@@ -56,19 +85,26 @@ export function Checkout() {
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 200, damping: 15 }}
-          className="flex h-20 w-20 items-center justify-center rounded-full gradient-gold"
+          className="gradient-gold flex h-20 w-20 items-center justify-center rounded-full"
         >
           <Check size={40} className="text-espresso" />
         </motion.div>
         <span className="eyebrow mt-8">Order confirmed</span>
-        <h1 className="mt-4 font-display text-5xl text-espresso md:text-6xl">Thank you</h1>
-        <p className="mt-4 max-w-md text-taupe">
-          Your order is confirmed and a receipt is on its way. Estimated delivery{" "}
-          {estimateDeliveryDate(shipping.days)}. You earned {Math.round(total)} rewards points.
+        <h1 className="font-display text-espresso mt-4 text-5xl md:text-6xl">
+          Thank you
+        </h1>
+        <p className="text-taupe mt-4 max-w-md">
+          Your order is confirmed and a receipt is on its way. Estimated
+          delivery {estimateDeliveryDate(shipping.days)}. You earned{" "}
+          {Math.round(total)} rewards points.
         </p>
         <div className="mt-10 flex gap-3">
-          <Button href="/account" variant="dark">Track your order</Button>
-          <Button href="/shop" variant="secondary">Continue shopping</Button>
+          <Button href="/account" variant="dark">
+            Track your order
+          </Button>
+          <Button href="/shop" variant="secondary">
+            Continue shopping
+          </Button>
         </div>
       </div>
     );
@@ -77,18 +113,29 @@ export function Checkout() {
   if (lines.length === 0) {
     return (
       <div className="container-lux flex min-h-screen flex-col items-center justify-center py-36 text-center">
-        <h1 className="font-display text-5xl text-espresso">Your bag is empty</h1>
-        <p className="mt-4 text-taupe">Add something beautiful before checking out.</p>
-        <Button href="/shop" variant="dark" className="mt-8">Explore the shop</Button>
+        <h1 className="font-display text-espresso text-5xl">
+          Your bag is empty
+        </h1>
+        <p className="text-taupe mt-4">
+          Add something beautiful before checking out.
+        </p>
+        <Button href="/shop" variant="dark" className="mt-8">
+          Explore the shop
+        </Button>
       </div>
     );
   }
 
   return (
-    <div className="container-lux pb-24 pt-32">
+    <div className="container-lux pt-32 pb-24">
       <div className="mb-10 text-center">
-        <Link href="/" className="font-display text-3xl tracking-[0.2em] text-espresso">LUMIÈRE</Link>
-        <p className="mt-2 flex items-center justify-center gap-2 text-xs uppercase tracking-[0.2em] text-taupe">
+        <Link
+          href="/"
+          className="font-display text-espresso text-3xl tracking-[0.2em]"
+        >
+          LUMIÈRE
+        </Link>
+        <p className="text-taupe mt-2 flex items-center justify-center gap-2 text-xs tracking-[0.2em] uppercase">
           <Lock size={12} /> Secure checkout
         </p>
       </div>
@@ -98,37 +145,77 @@ export function Checkout() {
         <form onSubmit={placeOrder} className="order-2 lg:order-1">
           {/* Express */}
           <div>
-            <h2 className="text-[0.8rem] uppercase tracking-[0.2em] text-espresso">Express checkout</h2>
+            <h2 className="text-espresso text-[0.8rem] tracking-[0.2em] uppercase">
+              Express checkout
+            </h2>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {EXPRESS.map((label) => (
                 <button
                   key={label}
                   type="button"
-                  className="flex h-12 items-center justify-center rounded-md border border-line bg-cream text-sm font-medium text-espresso transition-colors hover:border-espresso"
+                  className="border-line bg-cream text-espresso hover:border-espresso flex h-12 items-center justify-center rounded-md border text-sm font-medium transition-colors"
                 >
                   {label}
                 </button>
               ))}
             </div>
-            <div className="my-8 flex items-center gap-4 text-xs uppercase tracking-widest text-taupe">
-              <span className="h-px flex-1 bg-line" /> or pay by card <span className="h-px flex-1 bg-line" />
+            <div className="text-taupe my-8 flex items-center gap-4 text-xs tracking-widest uppercase">
+              <span className="bg-line h-px flex-1" /> or pay by card{" "}
+              <span className="bg-line h-px flex-1" />
             </div>
           </div>
 
           <Fieldset legend="Contact">
-            <Input id="email" label="Email address" type="email" placeholder="you@email.com" required autoComplete="email" />
+            <Input
+              id="email"
+              label="Email address"
+              type="email"
+              placeholder="you@email.com"
+              required
+              autoComplete="email"
+            />
           </Fieldset>
 
           <Fieldset legend="Shipping address">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Input id="first" label="First name" required autoComplete="given-name" />
-              <Input id="last" label="Last name" required autoComplete="family-name" />
+              <Input
+                id="first"
+                label="First name"
+                required
+                autoComplete="given-name"
+              />
+              <Input
+                id="last"
+                label="Last name"
+                required
+                autoComplete="family-name"
+              />
             </div>
-            <Input id="address" label="Address" required autoComplete="street-address" />
+            <Input
+              id="address"
+              label="Address"
+              required
+              autoComplete="street-address"
+            />
             <div className="grid gap-4 sm:grid-cols-3">
-              <Input id="city" label="City" required autoComplete="address-level2" />
-              <Input id="state" label="State" required autoComplete="address-level1" />
-              <Input id="zip" label="ZIP code" required autoComplete="postal-code" />
+              <Input
+                id="city"
+                label="City"
+                required
+                autoComplete="address-level2"
+              />
+              <Input
+                id="state"
+                label="State"
+                required
+                autoComplete="address-level1"
+              />
+              <Input
+                id="zip"
+                label="ZIP code"
+                required
+                autoComplete="postal-code"
+              />
             </div>
           </Fieldset>
 
@@ -139,7 +226,9 @@ export function Checkout() {
                   key={opt.id}
                   className={cn(
                     "flex cursor-pointer items-center justify-between rounded-lg border p-4 transition-all",
-                    shipping.id === opt.id ? "border-espresso bg-espresso/[0.03]" : "border-line",
+                    shipping.id === opt.id
+                      ? "border-espresso bg-espresso/[0.03]"
+                      : "border-line",
                   )}
                 >
                   <span className="flex items-center gap-3">
@@ -148,14 +237,18 @@ export function Checkout() {
                       name="shipping"
                       checked={shipping.id === opt.id}
                       onChange={() => setShipping(opt)}
-                      className="h-4 w-4 accent-espresso"
+                      className="accent-espresso h-4 w-4"
                     />
                     <span>
-                      <span className="block text-sm text-espresso">{opt.label}</span>
-                      <span className="block text-xs text-taupe">{opt.detail} · Arrives {estimateDeliveryDate(opt.days)}</span>
+                      <span className="text-espresso block text-sm">
+                        {opt.label}
+                      </span>
+                      <span className="text-taupe block text-xs">
+                        {opt.detail} · Arrives {estimateDeliveryDate(opt.days)}
+                      </span>
                     </span>
                   </span>
-                  <span className="text-sm font-medium text-espresso">
+                  <span className="text-espresso text-sm font-medium">
                     {opt.price === 0 ? "Free" : formatPrice(opt.price)}
                   </span>
                 </label>
@@ -164,96 +257,184 @@ export function Checkout() {
           </Fieldset>
 
           <Fieldset legend="Payment">
-            <Input id="card" label="Card number" placeholder="1234 5678 9012 3456" required autoComplete="cc-number" inputMode="numeric" />
+            <Input
+              id="card"
+              label="Card number"
+              placeholder="1234 5678 9012 3456"
+              required
+              autoComplete="cc-number"
+              inputMode="numeric"
+            />
             <div className="grid gap-4 sm:grid-cols-2">
-              <Input id="exp" label="Expiry (MM/YY)" placeholder="MM/YY" required autoComplete="cc-exp" />
-              <Input id="cvc" label="CVC" placeholder="123" required autoComplete="cc-csc" inputMode="numeric" />
+              <Input
+                id="exp"
+                label="Expiry (MM/YY)"
+                placeholder="MM/YY"
+                required
+                autoComplete="cc-exp"
+              />
+              <Input
+                id="cvc"
+                label="CVC"
+                placeholder="123"
+                required
+                autoComplete="cc-csc"
+                inputMode="numeric"
+              />
             </div>
-            <p className="flex items-center gap-2 text-xs text-taupe">
-              <ShieldCheck size={14} className="text-success" /> Your payment is encrypted with 256-bit SSL.
+            <p className="text-taupe flex items-center gap-2 text-xs">
+              <ShieldCheck size={14} className="text-success" /> Your payment is
+              encrypted with 256-bit SSL.
             </p>
           </Fieldset>
 
-          <Button type="submit" variant="dark" size="lg" fullWidth className="mt-4">
+          <Button
+            type="submit"
+            variant="dark"
+            size="lg"
+            fullWidth
+            className="mt-4"
+          >
             <Lock size={15} /> Pay {formatPrice(total)}
           </Button>
-          <p className="mt-4 text-center text-xs text-taupe">
+          <p className="text-taupe mt-4 text-center text-xs">
             By placing your order you agree to our Terms and Privacy Policy.
           </p>
         </form>
 
         {/* Summary */}
         <aside className="order-1 lg:order-2">
-          <div className="lg:sticky lg:top-28 rounded-lg border border-line bg-cream p-6">
-            <h2 className="font-display text-2xl text-espresso">Order summary</h2>
+          <div className="border-line bg-cream rounded-lg border p-6 lg:sticky lg:top-28">
+            <h2 className="font-display text-espresso text-2xl">
+              Order summary
+            </h2>
             <ul className="mt-5 space-y-4">
               {lines.map(({ line, product }) => {
                 if (!product) return null;
-                const shade = product.shades?.find((s) => s.id === line.shadeId);
+                const shade = product.shades?.find(
+                  (s) => s.id === line.shadeId,
+                );
                 return (
-                  <li key={`${line.productId}-${line.shadeId}`} className="flex gap-3">
+                  <li
+                    key={`${line.productId}-${line.shadeId}`}
+                    className="flex gap-3"
+                  >
                     <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-md">
-                      <EditorialMedia seed={product.slug} motif={motifForCategory(product.category)} className="h-full w-full" rounded={false} />
-                      <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-espresso px-1 text-[0.6rem] text-cream">
+                      <ProductImage
+                        seed={product.slug}
+                        alt={product.name}
+                        className="h-full w-full"
+                        rounded={false}
+                      />
+                      <span className="bg-espresso text-cream absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[0.6rem]">
                         {line.quantity}
                       </span>
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-espresso">{product.name}</p>
-                      {shade && <p className="text-xs text-taupe">{shade.name}</p>}
-                      {line.giftWrap && <p className="text-xs text-gold">+ Gift wrap</p>}
+                      <p className="text-espresso text-sm font-medium">
+                        {product.name}
+                      </p>
+                      {shade && (
+                        <p className="text-taupe text-xs">{shade.name}</p>
+                      )}
+                      {line.giftWrap && (
+                        <p className="text-gold text-xs">+ Gift wrap</p>
+                      )}
                     </div>
-                    <span className="text-sm text-espresso">{formatPrice(product.price * line.quantity)}</span>
+                    <span className="text-espresso text-sm">
+                      {formatPrice(product.price * line.quantity)}
+                    </span>
                   </li>
                 );
               })}
             </ul>
 
             {/* Promo + gift card */}
-            <div className="mt-6 space-y-3 border-t border-line pt-6">
+            <div className="border-line mt-6 space-y-3 border-t pt-6">
               <form onSubmit={handlePromo} className="flex gap-2">
                 <div className="relative flex-1">
-                  <Tag size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-taupe" />
+                  <Tag
+                    size={14}
+                    className="text-taupe absolute top-1/2 left-3 -translate-y-1/2"
+                  />
                   <input
                     value={promoInput}
-                    onChange={(e) => { setPromoInput(e.target.value); setPromoError(false); }}
+                    onChange={(e) => {
+                      setPromoInput(e.target.value);
+                      setPromoError(false);
+                    }}
                     placeholder="Promo code"
                     aria-label="Promo code"
-                    className="h-11 w-full rounded-md border border-line bg-canvas pl-9 pr-3 text-sm focus:border-espresso focus:outline-none"
+                    className="border-line bg-canvas focus:border-espresso h-11 w-full rounded-md border pr-3 pl-9 text-sm focus:outline-none"
                   />
                 </div>
-                <button type="submit" className="rounded-md border border-espresso px-4 text-xs uppercase tracking-wider text-espresso transition-colors hover:bg-espresso hover:text-cream">
+                <button
+                  type="submit"
+                  className="border-espresso text-espresso hover:bg-espresso hover:text-cream rounded-md border px-4 text-xs tracking-wider uppercase transition-colors"
+                >
                   Apply
                 </button>
               </form>
-              {promoError && <p className="text-xs text-error">Invalid code. Try LUMIERE10, WELCOME15, or RADIANCE20.</p>}
-              {promoCode && <p className="flex items-center gap-1.5 text-xs text-success"><Check size={12} /> {promoCode} applied</p>}
+              {promoError && (
+                <p className="text-error text-xs">
+                  Invalid code. Try LUMIERE10, WELCOME15, or RADIANCE20.
+                </p>
+              )}
+              {promoCode && (
+                <p className="text-success flex items-center gap-1.5 text-xs">
+                  <Check size={12} /> {promoCode} applied
+                </p>
+              )}
 
               <input
                 value={giftCard}
                 onChange={(e) => setGiftCard(e.target.value)}
                 placeholder="Gift card number"
                 aria-label="Gift card"
-                className="h-11 w-full rounded-md border border-line bg-canvas px-3 text-sm focus:border-espresso focus:outline-none"
+                className="border-line bg-canvas focus:border-espresso h-11 w-full rounded-md border px-3 text-sm focus:outline-none"
               />
             </div>
 
             {/* Totals */}
-            <dl className="mt-6 space-y-2 border-t border-line pt-6 text-sm">
-              <Line label="Subtotal" value={formatPrice(cartSubtotal - giftWrapTotal)} />
-              {giftWrapTotal > 0 && <Line label="Gift wrapping" value={formatPrice(giftWrapTotal)} />}
-              {discount > 0 && <Line label={`Discount (${promoCode})`} value={`- ${formatPrice(discount)}`} accent />}
-              <Line label="Shipping" value={shipping.price === 0 ? "Free" : formatPrice(shipping.price)} />
+            <dl className="border-line mt-6 space-y-2 border-t pt-6 text-sm">
+              <Line
+                label="Subtotal"
+                value={formatPrice(cartSubtotal - giftWrapTotal)}
+              />
+              {giftWrapTotal > 0 && (
+                <Line
+                  label="Gift wrapping"
+                  value={formatPrice(giftWrapTotal)}
+                />
+              )}
+              {discount > 0 && (
+                <Line
+                  label={`Discount (${promoCode})`}
+                  value={`- ${formatPrice(discount)}`}
+                  accent
+                />
+              )}
+              <Line
+                label="Shipping"
+                value={
+                  shipping.price === 0 ? "Free" : formatPrice(shipping.price)
+                }
+              />
               <Line label="Estimated tax" value={formatPrice(tax)} />
-              <div className="flex items-center justify-between border-t border-line pt-3 text-base">
-                <dt className="font-medium text-espresso">Total</dt>
-                <dd className="font-display text-2xl text-espresso">{formatPrice(total)}</dd>
+              <div className="border-line flex items-center justify-between border-t pt-3 text-base">
+                <dt className="text-espresso font-medium">Total</dt>
+                <dd className="font-display text-espresso text-2xl">
+                  {formatPrice(total)}
+                </dd>
               </div>
             </dl>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 border-t border-line pt-6">
+            <div className="border-line mt-6 flex flex-wrap items-center justify-center gap-2 border-t pt-6">
               {["Secure SSL", "PCI-DSS", "Money-back"].map((b) => (
-                <span key={b} className="flex items-center gap-1.5 rounded-full bg-canvas px-3 py-1.5 text-[0.6rem] uppercase tracking-wider text-cocoa">
+                <span
+                  key={b}
+                  className="bg-canvas text-cocoa flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.6rem] tracking-wider uppercase"
+                >
                   <ShieldCheck size={12} className="text-success" /> {b}
                 </span>
               ))}
@@ -265,10 +446,18 @@ export function Checkout() {
   );
 }
 
-function Fieldset({ legend, children }: { legend: string; children: React.ReactNode }) {
+function Fieldset({
+  legend,
+  children,
+}: {
+  legend: string;
+  children: React.ReactNode;
+}) {
   return (
-    <fieldset className="mb-8 border-t border-line pt-6">
-      <legend className="mb-4 text-[0.8rem] uppercase tracking-[0.2em] text-espresso">{legend}</legend>
+    <fieldset className="border-line mb-8 border-t pt-6">
+      <legend className="text-espresso mb-4 text-[0.8rem] tracking-[0.2em] uppercase">
+        {legend}
+      </legend>
       <div className="space-y-4">{children}</div>
     </fieldset>
   );
@@ -278,21 +467,34 @@ function Input({
   id,
   label,
   ...props
-}: { id: string; label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+}: {
+  id: string;
+  label: string;
+} & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>
-      <label htmlFor={id} className="sr-only">{label}</label>
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
       <input
         id={id}
         placeholder={label}
         {...props}
-        className="h-12 w-full rounded-md border border-line bg-canvas px-4 text-sm text-espresso placeholder:text-taupe focus:border-espresso focus:outline-none"
+        className="border-line bg-canvas text-espresso placeholder:text-taupe focus:border-espresso h-12 w-full rounded-md border px-4 text-sm focus:outline-none"
       />
     </div>
   );
 }
 
-function Line({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
+function Line({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: string;
+  accent?: boolean;
+}) {
   return (
     <div className="flex items-center justify-between">
       <dt className="text-taupe">{label}</dt>

@@ -17,7 +17,11 @@ interface StoreContextValue {
   // Cart
   cart: CartLine[];
   addToCart: (line: CartLine) => void;
-  updateQuantity: (productId: string, shadeId: string | undefined, qty: number) => void;
+  updateQuantity: (
+    productId: string,
+    shadeId: string | undefined,
+    qty: number,
+  ) => void;
   toggleGiftWrap: (productId: string, shadeId?: string) => void;
   removeFromCart: (productId: string, shadeId?: string) => void;
   clearCart: () => void;
@@ -62,7 +66,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     "lumiere.wishlist",
     [],
   );
-  const [compare, setCompare] = useLocalStorage<string[]>("lumiere.compare", []);
+  const [compare, setCompare] = useLocalStorage<string[]>(
+    "lumiere.compare",
+    [],
+  );
   const [recentlyViewed, setRecentlyViewed] = useLocalStorage<string[]>(
     "lumiere.recent",
     [],

@@ -6,7 +6,10 @@ import { ArrowRight, Check } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const FOOTER_SECTIONS: { title: string; links: { label: string; href: string }[] }[] = [
+const FOOTER_SECTIONS: {
+  title: string;
+  links: { label: string; href: string }[];
+}[] = [
   {
     title: "Shop",
     links: [
@@ -51,25 +54,32 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-line bg-cream" aria-labelledby="footer-heading">
+    <footer
+      className="border-line bg-cream border-t"
+      aria-labelledby="footer-heading"
+    >
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
 
       {/* Newsletter */}
-      <div className="border-b border-line">
+      <div className="border-line border-b">
         <div className="container-lux grid gap-8 py-16 md:grid-cols-2 md:items-center md:py-20">
           <div>
             <span className="eyebrow">The List</span>
-            <p className="mt-4 max-w-md font-display text-3xl leading-tight text-espresso md:text-4xl">
-              Join for early access, rituals, and a welcome gift on your first order.
+            <p className="font-display text-espresso mt-4 max-w-md text-3xl leading-tight md:text-4xl">
+              Join for early access, rituals, and a welcome gift on your first
+              order.
             </p>
           </div>
-          <form onSubmit={onSubscribe} className="w-full md:justify-self-end md:max-w-md">
+          <form
+            onSubmit={onSubscribe}
+            className="w-full md:max-w-md md:justify-self-end"
+          >
             <label htmlFor="newsletter" className="sr-only">
               Email address
             </label>
-            <div className="flex items-center gap-3 border-b border-espresso/30 pb-3 focus-within:border-espresso">
+            <div className="border-espresso/30 focus-within:border-espresso flex items-center gap-3 border-b pb-3">
               <input
                 id="newsletter"
                 type="email"
@@ -77,12 +87,12 @@ export function Footer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
-                className="w-full bg-transparent text-sm tracking-wide text-espresso placeholder:text-taupe focus:outline-none"
+                className="text-espresso placeholder:text-taupe w-full bg-transparent text-sm tracking-wide focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Subscribe"
-                className="shrink-0 text-cocoa transition-colors hover:text-espresso"
+                className="text-cocoa hover:text-espresso shrink-0 transition-colors"
               >
                 <ArrowRight size={20} />
               </button>
@@ -90,7 +100,9 @@ export function Footer() {
             <p
               className={cn(
                 "mt-3 flex items-center gap-2 text-xs transition-all",
-                subscribed ? "text-success opacity-100" : "text-taupe opacity-80",
+                subscribed
+                  ? "text-success opacity-100"
+                  : "text-taupe opacity-80",
               )}
               aria-live="polite"
             >
@@ -109,10 +121,13 @@ export function Footer() {
       {/* Links */}
       <div className="container-lux grid gap-10 py-16 md:grid-cols-4">
         <div>
-          <Link href="/" className="font-display text-2xl tracking-[0.2em] text-espresso">
+          <Link
+            href="/"
+            className="font-display text-espresso text-2xl tracking-[0.2em]"
+          >
             {SITE.name}
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-taupe">
+          <p className="text-taupe mt-4 max-w-xs text-sm leading-relaxed">
             {SITE.tagline} A modern house of luxury beauty — radiant complexion,
             couture color, and clinically-proven skincare.
           </p>
@@ -123,7 +138,7 @@ export function Footer() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-underline text-xs uppercase tracking-[0.2em] text-cocoa"
+                className="link-underline text-cocoa text-xs tracking-[0.2em] uppercase"
               >
                 {name}
               </a>
@@ -133,7 +148,7 @@ export function Footer() {
 
         {FOOTER_SECTIONS.map((section) => (
           <nav key={section.title} aria-label={section.title}>
-            <h3 className="text-[0.7rem] uppercase tracking-[0.25em] text-espresso">
+            <h3 className="text-espresso text-[0.7rem] tracking-[0.25em] uppercase">
               {section.title}
             </h3>
             <ul className="mt-5 space-y-3">
@@ -141,7 +156,7 @@ export function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="link-underline text-sm text-taupe transition-colors hover:text-espresso"
+                    className="link-underline text-taupe hover:text-espresso text-sm transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -153,31 +168,42 @@ export function Footer() {
       </div>
 
       {/* Bottom bar with Vertex Studio signature */}
-      <div className="border-t border-line">
+      <div className="border-line border-t">
         <div className="container-lux flex flex-col items-center justify-between gap-4 py-8 text-center md:flex-row md:text-left">
-          <p className="text-xs text-taupe">
+          <p className="text-taupe text-xs">
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="text-xs text-taupe hover:text-espresso">
+            <Link
+              href="/privacy"
+              className="text-taupe hover:text-espresso text-xs"
+            >
               Privacy
             </Link>
-            <Link href="/terms" className="text-xs text-taupe hover:text-espresso">
+            <Link
+              href="/terms"
+              className="text-taupe hover:text-espresso text-xs"
+            >
               Terms
             </Link>
-            <Link href="/accessibility" className="text-xs text-taupe hover:text-espresso">
+            <Link
+              href="/accessibility"
+              className="text-taupe hover:text-espresso text-xs"
+            >
               Accessibility
             </Link>
           </div>
-          <p className="text-xs tracking-wide text-taupe">
+          <p className="text-taupe text-xs tracking-wide">
             Crafted with precision by{" "}
             <a
               href={SITE.studio.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 text-cocoa transition-colors hover:text-espresso"
+              className="group text-cocoa hover:text-espresso inline-flex items-center gap-1 transition-colors"
             >
-              <span className="link-underline font-medium">{SITE.studio.name}</span>
+              <span className="link-underline font-medium">
+                {SITE.studio.name}
+              </span>
             </a>
           </p>
         </div>

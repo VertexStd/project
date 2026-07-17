@@ -20,7 +20,7 @@ export function Accordion({
   const [open, setOpen] = useState<number | null>(defaultOpen);
 
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="divide-line border-line divide-y border-y">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
@@ -32,7 +32,7 @@ export function Accordion({
                 aria-expanded={isOpen}
                 className="flex w-full items-center justify-between gap-4 py-5 text-left"
               >
-                <span className="text-[0.8rem] uppercase tracking-[0.2em] text-espresso">
+                <span className="text-espresso text-[0.8rem] tracking-[0.2em] uppercase">
                   {item.title}
                 </span>
                 <motion.span
@@ -53,7 +53,7 @@ export function Accordion({
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-6 text-sm leading-relaxed text-cocoa">
+                  <div className="text-cocoa pb-6 text-sm leading-relaxed">
                     {item.content}
                   </div>
                 </motion.div>

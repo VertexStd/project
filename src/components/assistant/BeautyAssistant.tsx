@@ -8,7 +8,7 @@ import { useUI } from "@/components/providers/UIProvider";
 import { useStore } from "@/components/providers/StoreProvider";
 import { respondTo, welcomeMessage } from "@/lib/advisor";
 import { getProductBySlug } from "@/lib/products";
-import { EditorialMedia, motifForCategory } from "@/components/ui/EditorialMedia";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { cn, createId, formatPrice } from "@/lib/utils";
 import type { ChatMessage } from "@/types";
 
@@ -43,7 +43,10 @@ export function BeautyAssistant() {
   }, [open]);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+    scrollRef.current?.scrollTo({
+      top: scrollRef.current.scrollHeight,
+      behavior: "smooth",
+    });
   }, [messages, typing]);
 
   function send(text: string) {
@@ -78,15 +81,17 @@ export function BeautyAssistant() {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 2.2, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "group fixed bottom-6 right-6 z-[190] flex items-center gap-2 rounded-full bg-espresso py-3 pl-3 pr-5 text-cream shadow-lift transition-colors hover:bg-cocoa",
+          "group bg-espresso text-cream shadow-lift hover:bg-cocoa fixed right-6 bottom-6 z-[190] flex items-center gap-2 rounded-full py-3 pr-5 pl-3 transition-colors",
           open && "pointer-events-none opacity-0",
         )}
       >
-        <span className="relative flex h-9 w-9 items-center justify-center rounded-full gradient-gold">
+        <span className="gradient-gold relative flex h-9 w-9 items-center justify-center rounded-full">
           <Sparkles size={18} className="text-espresso" />
-          <span className="absolute inset-0 animate-ping rounded-full bg-gold/30" />
+          <span className="bg-gold/30 absolute inset-0 animate-ping rounded-full" />
         </span>
-        <span className="text-[0.7rem] uppercase tracking-[0.2em]">Beauty Advisor</span>
+        <span className="text-[0.7rem] tracking-[0.2em] uppercase">
+          Beauty Advisor
+        </span>
       </motion.button>
 
       <AnimatePresence>
@@ -98,30 +103,45 @@ export function BeautyAssistant() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-label="Beauty assistant chat"
-            className="fixed bottom-0 right-0 z-[200] flex h-[100dvh] w-full flex-col bg-cream shadow-lift sm:bottom-6 sm:right-6 sm:h-[640px] sm:max-h-[85vh] sm:w-[400px] sm:rounded-lg"
+            className="bg-cream shadow-lift fixed right-0 bottom-0 z-[200] flex h-[100dvh] w-full flex-col sm:right-6 sm:bottom-6 sm:h-[640px] sm:max-h-[85vh] sm:w-[400px] sm:rounded-lg"
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-3 rounded-t-lg bg-espresso px-5 py-4 text-cream">
+            <div className="bg-espresso text-cream flex items-center justify-between gap-3 rounded-t-lg px-5 py-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full gradient-gold">
+                <span className="gradient-gold flex h-10 w-10 items-center justify-center rounded-full">
                   <Sparkles size={18} className="text-espresso" />
                 </span>
                 <div>
-                  <p className="font-display text-lg leading-none">Beauty Concierge</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-[0.65rem] text-cream/70">
-                    <span className="h-1.5 w-1.5 rounded-full bg-success" /> Online — replies instantly
+                  <p className="font-display text-lg leading-none">
+                    Beauty Concierge
+                  </p>
+                  <p className="text-cream/70 mt-1 flex items-center gap-1.5 text-[0.65rem]">
+                    <span className="bg-success h-1.5 w-1.5 rounded-full" />{" "}
+                    Online — replies instantly
                   </p>
                 </div>
               </div>
-              <button type="button" onClick={close} aria-label="Close assistant">
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Close assistant"
+              >
                 <X size={20} />
               </button>
             </div>
 
             {/* Messages */}
-            <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto bg-canvas px-4 py-5">
+            <div
+              ref={scrollRef}
+              className="bg-canvas flex-1 space-y-4 overflow-y-auto px-4 py-5"
+            >
               {messages.map((msg) => (
-                <MessageBubble key={msg.id} message={msg} onSuggest={send} onAdd={addToCart} />
+                <MessageBubble
+                  key={msg.id}
+                  message={msg}
+                  onSuggest={send}
+                  onAdd={addToCart}
+                />
               ))}
               {typing && <TypingIndicator />}
             </div>
@@ -132,7 +152,7 @@ export function BeautyAssistant() {
                 e.preventDefault();
                 send(input);
               }}
-              className="flex items-center gap-2 border-t border-line bg-cream p-3"
+              className="border-line bg-cream flex items-center gap-2 border-t p-3"
             >
               <label htmlFor="assistant-input" className="sr-only">
                 Ask the beauty advisor
@@ -142,13 +162,13 @@ export function BeautyAssistant() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about shades, routines, ingredients…"
-                className="h-11 flex-1 rounded-full border border-line bg-canvas px-4 text-sm text-espresso placeholder:text-taupe focus:border-espresso focus:outline-none"
+                className="border-line bg-canvas text-espresso placeholder:text-taupe focus:border-espresso h-11 flex-1 rounded-full border px-4 text-sm focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Send message"
                 disabled={!input.trim()}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-espresso text-cream transition-colors hover:bg-cocoa disabled:opacity-40"
+                className="bg-espresso text-cream hover:bg-cocoa flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-40"
               >
                 <Send size={16} />
               </button>
@@ -167,7 +187,11 @@ function MessageBubble({
 }: {
   message: ChatMessage;
   onSuggest: (text: string) => void;
-  onAdd: (line: { productId: string; shadeId?: string; quantity: number }) => void;
+  onAdd: (line: {
+    productId: string;
+    shadeId?: string;
+    quantity: number;
+  }) => void;
 }) {
   const isUser = message.sender === "user";
   const products = (message.products ?? [])
@@ -178,10 +202,10 @@ function MessageBubble({
     <div className={cn("flex flex-col", isUser ? "items-end" : "items-start")}>
       <div
         className={cn(
-          "max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-3 text-sm leading-relaxed",
+          "max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line",
           isUser
-            ? "rounded-br-sm bg-espresso text-cream"
-            : "rounded-bl-sm bg-cream text-espresso shadow-soft",
+            ? "bg-espresso text-cream rounded-br-sm"
+            : "bg-cream text-espresso shadow-soft rounded-bl-sm",
         )}
       >
         {message.content}
@@ -195,28 +219,40 @@ function MessageBubble({
               product && (
                 <div
                   key={product.id}
-                  className="flex items-center gap-3 rounded-xl border border-line bg-cream p-2 shadow-soft"
+                  className="border-line bg-cream shadow-soft flex items-center gap-3 rounded-xl border p-2"
                 >
-                  <Link href={`/product/${product.slug}`} className="h-14 w-12 shrink-0 overflow-hidden rounded-md">
-                    <EditorialMedia
+                  <Link
+                    href={`/product/${product.slug}`}
+                    className="h-14 w-12 shrink-0 overflow-hidden rounded-md"
+                  >
+                    <ProductImage
                       seed={product.slug}
-                      motif={motifForCategory(product.category)}
+                      alt={product.name}
                       className="h-full w-full"
                       rounded={false}
                     />
                   </Link>
                   <div className="min-w-0 flex-1">
-                    <Link href={`/product/${product.slug}`} className="block truncate font-display text-base text-espresso">
+                    <Link
+                      href={`/product/${product.slug}`}
+                      className="font-display text-espresso block truncate text-base"
+                    >
                       {product.name}
                     </Link>
-                    <p className="text-xs text-taupe">{formatPrice(product.price)}</p>
+                    <p className="text-taupe text-xs">
+                      {formatPrice(product.price)}
+                    </p>
                   </div>
                   <button
                     type="button"
                     onClick={() =>
-                      onAdd({ productId: product.id, shadeId: product.shades?.[0]?.id, quantity: 1 })
+                      onAdd({
+                        productId: product.id,
+                        shadeId: product.shades?.[0]?.id,
+                        quantity: 1,
+                      })
                     }
-                    className="shrink-0 rounded-full bg-espresso px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.15em] text-cream transition-colors hover:bg-cocoa"
+                    className="bg-espresso text-cream hover:bg-cocoa shrink-0 rounded-full px-3 py-1.5 text-[0.6rem] tracking-[0.15em] uppercase transition-colors"
                   >
                     Add
                   </button>
@@ -236,7 +272,7 @@ function MessageBubble({
                 <Link
                   key={s}
                   href={route}
-                  className="rounded-full border border-gold/50 bg-gold/5 px-3 py-1.5 text-xs text-cocoa transition-colors hover:border-gold hover:text-espresso"
+                  className="border-gold/50 bg-gold/5 text-cocoa hover:border-gold hover:text-espresso rounded-full border px-3 py-1.5 text-xs transition-colors"
                 >
                   {s}
                 </Link>
@@ -247,7 +283,7 @@ function MessageBubble({
                 key={s}
                 type="button"
                 onClick={() => onSuggest(s)}
-                className="rounded-full border border-line bg-cream px-3 py-1.5 text-xs text-cocoa transition-colors hover:border-espresso hover:text-espresso"
+                className="border-line bg-cream text-cocoa hover:border-espresso hover:text-espresso rounded-full border px-3 py-1.5 text-xs transition-colors"
               >
                 {s}
               </button>
@@ -261,11 +297,11 @@ function MessageBubble({
 
 function TypingIndicator() {
   return (
-    <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-sm bg-cream px-4 py-3.5 shadow-soft w-fit">
+    <div className="bg-cream shadow-soft flex w-fit items-center gap-1.5 rounded-2xl rounded-bl-sm px-4 py-3.5">
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="h-1.5 w-1.5 rounded-full bg-taupe"
+          className="bg-taupe h-1.5 w-1.5 rounded-full"
           animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
           transition={{ duration: 1, repeat: Infinity, delay: i * 0.15 }}
         />

@@ -74,13 +74,13 @@ npm run dev      # http://localhost:3000
 
 ### Scripts
 
-| Command          | Description                        |
-| ---------------- | ---------------------------------- |
-| `npm run dev`    | Start the development server       |
-| `npm run build`  | Production build                   |
-| `npm run start`  | Serve the production build         |
-| `npm run lint`   | Lint with ESLint                   |
-| `npm run format` | Format with Prettier               |
+| Command          | Description                  |
+| ---------------- | ---------------------------- |
+| `npm run dev`    | Start the development server |
+| `npm run build`  | Production build             |
+| `npm run start`  | Serve the production build   |
+| `npm run lint`   | Lint with ESLint             |
+| `npm run format` | Format with Prettier         |
 
 ## Project structure
 

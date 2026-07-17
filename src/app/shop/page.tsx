@@ -22,7 +22,9 @@ export default function ShopPage() {
       <Suspense
         fallback={
           <div className="container-lux flex min-h-[60vh] items-center justify-center pt-36">
-            <span className="font-display text-3xl text-taupe">Loading the boutique…</span>
+            <span className="font-display text-taupe text-3xl">
+              Loading the boutique…
+            </span>
           </div>
         }
       >

@@ -18,19 +18,33 @@ export const TIERS: TierDefinition[] = [
     tier: "Silver",
     minPoints: 500,
     accent: "#b9bcc2",
-    perks: ["All Bronze perks", "Free standard shipping", "Double-point events"],
+    perks: [
+      "All Bronze perks",
+      "Free standard shipping",
+      "Double-point events",
+    ],
   },
   {
     tier: "Gold",
     minPoints: 1500,
     accent: "#c9a877",
-    perks: ["All Silver perks", "Free express shipping", "Exclusive products", "15% VIP discount"],
+    perks: [
+      "All Silver perks",
+      "Free express shipping",
+      "Exclusive products",
+      "15% VIP discount",
+    ],
   },
   {
     tier: "Diamond",
     minPoints: 4000,
     accent: "#bcd6df",
-    perks: ["All Gold perks", "Personal concierge", "First access to launches", "Complimentary gifting"],
+    perks: [
+      "All Gold perks",
+      "Personal concierge",
+      "First access to launches",
+      "Complimentary gifting",
+    ],
   },
 ];
 
@@ -49,7 +63,11 @@ export const ORDERS: Order[] = [
     status: "out-for-delivery",
     total: 162,
     items: [
-      { name: "Luminous Silk Foundation", quantity: 1, image: "luminous-silk-foundation" },
+      {
+        name: "Luminous Silk Foundation",
+        quantity: 1,
+        image: "luminous-silk-foundation",
+      },
       { name: "Midnight Renewal Serum", quantity: 1, image: "midnight-serum" },
     ],
     tracking: [
@@ -65,7 +83,9 @@ export const ORDERS: Order[] = [
     date: "2026-06-18",
     status: "delivered",
     total: 96,
-    items: [{ name: "The Icons Gift Set", quantity: 1, image: "the-icons-set" }],
+    items: [
+      { name: "The Icons Gift Set", quantity: 1, image: "the-icons-set" },
+    ],
     tracking: [
       { label: "Order placed", complete: true },
       { label: "Processing", complete: true },
@@ -80,7 +100,11 @@ export const ORDERS: Order[] = [
     status: "delivered",
     total: 62,
     items: [
-      { name: "Velvet Matte Lip Color", quantity: 1, image: "velvet-matte-lip" },
+      {
+        name: "Velvet Matte Lip Color",
+        quantity: 1,
+        image: "velvet-matte-lip",
+      },
       { name: "Cloud Blush", quantity: 1, image: "cloud-blush-liquid" },
     ],
     tracking: [
@@ -119,15 +143,32 @@ export const ADDRESSES = [
 ];
 
 export const SUBSCRIPTIONS = [
-  { id: "sub1", product: "Midnight Renewal Serum", cadence: "Every 2 months", next: "2026-08-14", price: 92 },
-  { id: "sub2", product: "Rose Hydra Cream", cadence: "Every 3 months", next: "2026-09-01", price: 74 },
+  {
+    id: "sub1",
+    product: "Midnight Renewal Serum",
+    cadence: "Every 2 months",
+    next: "2026-08-14",
+    price: 92,
+  },
+  {
+    id: "sub2",
+    product: "Rose Hydra Cream",
+    cadence: "Every 3 months",
+    next: "2026-09-01",
+    price: 74,
+  },
 ];
 
 export const SAVED_ROUTINES = [
   {
     id: "r1",
     name: "Morning Radiance",
-    steps: ["Rose Hydra Cream", "Luminous Silk Foundation", "Halo Glow Highlighter", "Cloud Blush"],
+    steps: [
+      "Rose Hydra Cream",
+      "Luminous Silk Foundation",
+      "Halo Glow Highlighter",
+      "Cloud Blush",
+    ],
   },
   {
     id: "r2",
@@ -145,4 +186,9 @@ export const BEAUTY_PROFILE = {
   favoriteFinish: "Radiant",
 };
 
-export const TIER_LABELS: RewardTier[] = ["Bronze", "Silver", "Gold", "Diamond"];
+export const TIER_LABELS: RewardTier[] = [
+  "Bronze",
+  "Silver",
+  "Gold",
+  "Diamond",
+];

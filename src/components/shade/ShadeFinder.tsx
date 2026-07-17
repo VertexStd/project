@@ -7,7 +7,8 @@ import { Camera, Check, RefreshCcw, Sliders, Upload } from "lucide-react";
 import { analyzeRgb, sampleAverageColor } from "@/lib/tone";
 import { analyzeTone, describeUndertone, matchShade } from "@/lib/advisor";
 import { getProductById } from "@/lib/products";
-import { EditorialMedia, motifForCategory } from "@/components/ui/EditorialMedia";
+import { ProductImage } from "@/components/ui/ProductImage";
+import { imageForProduct } from "@/lib/product-images";
 import { Button } from "@/components/ui/Button";
 import { useStore } from "@/components/providers/StoreProvider";
 import type { ShadeMatchResult, Undertone } from "@/types";
@@ -29,7 +30,11 @@ export function ShadeFinder() {
   const [step, setStep] = useState<Step>("method");
   const [method, setMethod] = useState<Method>("upload");
   const [preview, setPreview] = useState<string | null>(null);
-  const [detected, setDetected] = useState<{ depth: number; undertone: Undertone; hex: string } | null>(null);
+  const [detected, setDetected] = useState<{
+    depth: number;
+    undertone: Undertone;
+    hex: string;
+  } | null>(null);
   const [manualDepth, setManualDepth] = useState(5);
   const [manualUndertone, setManualUndertone] = useState<Undertone>("neutral");
   const [result, setResult] = useState<ShadeMatchResult | null>(null);
@@ -88,7 +93,11 @@ export function ShadeFinder() {
   function captureFromCamera() {
     const video = videoRef.current;
     if (!video) return;
-    const avg = sampleAverageColor(video, video.videoWidth || 640, video.videoHeight || 480);
+    const avg = sampleAverageColor(
+      video,
+      video.videoWidth || 640,
+      video.videoHeight || 480,
+    );
     if (avg) setDetected(analyzeRgb(avg.r, avg.g, avg.b));
     stopCamera();
   }
@@ -126,13 +135,13 @@ export function ShadeFinder() {
   const matchedProduct = match ? getProductById(match.product.id) : null;
 
   return (
-    <div className="container-lux pb-24 pt-36">
+    <div className="container-lux pt-36 pb-24">
       <div className="mx-auto max-w-3xl text-center">
         <span className="eyebrow">AI Shade Finder</span>
-        <h1 className="mt-4 font-display text-5xl text-espresso md:text-6xl">
+        <h1 className="font-display text-espresso mt-4 text-5xl md:text-6xl">
           Find your perfect shade
         </h1>
-        <p className="mt-4 text-taupe">
+        <p className="text-taupe mt-4">
           Our on-device AI analyzes your skin tone and undertone to match you in
           seconds. Your photo never leaves your device.
         </p>
@@ -153,14 +162,14 @@ export function ShadeFinder() {
               >
                 {i < stepIndex ? <Check size={14} /> : i + 1}
               </span>
-              <span className="hidden text-[0.6rem] uppercase tracking-wider text-taupe sm:block">
+              <span className="text-taupe hidden text-[0.6rem] tracking-wider uppercase sm:block">
                 {s.label}
               </span>
             </div>
             {i < STEPS.length - 1 && (
-              <div className="mx-2 h-px flex-1 bg-line">
+              <div className="bg-line mx-2 h-px flex-1">
                 <div
-                  className="h-full bg-espresso transition-all duration-500"
+                  className="bg-espresso h-full transition-all duration-500"
                   style={{ width: i < stepIndex ? "100%" : "0%" }}
                 />
               </div>
@@ -174,7 +183,7 @@ export function ShadeFinder() {
           {/* Step: method */}
           {step === "method" && (
             <StepCard key="method">
-              <h2 className="text-center font-display text-3xl text-espresso">
+              <h2 className="font-display text-espresso text-center text-3xl">
                 How would you like to begin?
               </h2>
               <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -205,7 +214,7 @@ export function ShadeFinder() {
                 className="hidden"
                 aria-label="Upload a selfie"
               />
-              <p className="mt-6 text-center text-xs text-taupe">
+              <p className="text-taupe mt-6 text-center text-xs">
                 For the most accurate result, use natural light and a bare face.
               </p>
             </StepCard>
@@ -214,20 +223,31 @@ export function ShadeFinder() {
           {/* Step: capture */}
           {step === "capture" && (
             <StepCard key="capture">
-              <h2 className="text-center font-display text-3xl text-espresso">
-                {method === "manual" ? "Select your closest tone" : "Confirm your capture"}
+              <h2 className="font-display text-espresso text-center text-3xl">
+                {method === "manual"
+                  ? "Select your closest tone"
+                  : "Confirm your capture"}
               </h2>
 
               {method === "upload" && preview && (
                 <div className="mx-auto mt-8 h-64 w-52 overflow-hidden rounded-lg">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={preview} alt="Your uploaded selfie" className="h-full w-full object-cover" />
+                  <img
+                    src={preview}
+                    alt="Your uploaded selfie"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               )}
 
               {method === "camera" && (
-                <div className="mx-auto mt-8 aspect-[3/4] w-64 overflow-hidden rounded-lg bg-espresso">
-                  <video ref={videoRef} playsInline muted className="h-full w-full object-cover" />
+                <div className="bg-espresso mx-auto mt-8 aspect-[3/4] w-64 overflow-hidden rounded-lg">
+                  <video
+                    ref={videoRef}
+                    playsInline
+                    muted
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               )}
 
@@ -235,15 +255,24 @@ export function ShadeFinder() {
                 <div className="mt-8">
                   <ToneSlider value={manualDepth} onChange={setManualDepth} />
                   <div className="mt-8">
-                    <p className="text-center text-[0.7rem] uppercase tracking-[0.2em] text-cocoa">Undertone</p>
-                    <UndertonePicker value={manualUndertone} onChange={setManualUndertone} />
+                    <p className="text-cocoa text-center text-[0.7rem] tracking-[0.2em] uppercase">
+                      Undertone
+                    </p>
+                    <UndertonePicker
+                      value={manualUndertone}
+                      onChange={setManualUndertone}
+                    />
                   </div>
                 </div>
               )}
 
               <div className="mt-10 flex justify-center gap-3">
-                <Button variant="secondary" onClick={reset}>Back</Button>
-                <Button variant="dark" onClick={runAnalysis}>Analyze my skin</Button>
+                <Button variant="secondary" onClick={reset}>
+                  Back
+                </Button>
+                <Button variant="dark" onClick={runAnalysis}>
+                  Analyze my skin
+                </Button>
               </div>
             </StepCard>
           )}
@@ -254,15 +283,24 @@ export function ShadeFinder() {
               <div className="flex flex-col items-center py-10">
                 <div className="relative h-32 w-32">
                   <motion.span
-                    className="absolute inset-0 rounded-full border-2 border-gold/30 border-t-gold"
+                    className="border-gold/30 border-t-gold absolute inset-0 rounded-full border-2"
                     animate={{ rotate: 360 }}
-                    transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
+                    transition={{
+                      duration: 1.2,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
                   />
-                  <div className="absolute inset-4 rounded-full gradient-gold opacity-40 blur-md" />
-                  <div className="absolute inset-6 rounded-full" style={{ background: detected?.hex ?? "#d3a074" }} />
+                  <div className="gradient-gold absolute inset-4 rounded-full opacity-40 blur-md" />
+                  <div
+                    className="absolute inset-6 rounded-full"
+                    style={{ background: detected?.hex ?? "#d3a074" }}
+                  />
                 </div>
-                <p className="mt-8 font-display text-2xl text-espresso">Analyzing your complexion…</p>
-                <div className="mt-4 space-y-1 text-center text-sm text-taupe">
+                <p className="font-display text-espresso mt-8 text-2xl">
+                  Analyzing your complexion…
+                </p>
+                <div className="text-taupe mt-4 space-y-1 text-center text-sm">
                   <AnalyzingLine delay={0}>Detecting skin tone</AnalyzingLine>
                   <AnalyzingLine delay={700}>Measuring undertone</AnalyzingLine>
                   <AnalyzingLine delay={1400}>Matching 24 shades</AnalyzingLine>
@@ -274,21 +312,29 @@ export function ShadeFinder() {
           {/* Step: undertone */}
           {step === "undertone" && (
             <StepCard key="undertone">
-              <h2 className="text-center font-display text-3xl text-espresso">
+              <h2 className="font-display text-espresso text-center text-3xl">
                 We detected a {manualUndertone} undertone
               </h2>
-              <p className="mt-3 text-center text-sm text-taupe">
-                {describeUndertone(manualUndertone)} Adjust if this doesn&apos;t look right.
+              <p className="text-taupe mt-3 text-center text-sm">
+                {describeUndertone(manualUndertone)} Adjust if this doesn&apos;t
+                look right.
               </p>
               <div className="mt-8">
-                <UndertonePicker value={manualUndertone} onChange={setManualUndertone} />
+                <UndertonePicker
+                  value={manualUndertone}
+                  onChange={setManualUndertone}
+                />
               </div>
               <div className="mt-6">
                 <ToneSlider value={manualDepth} onChange={setManualDepth} />
               </div>
               <div className="mt-10 flex justify-center gap-3">
-                <Button variant="secondary" onClick={() => setStep("capture")}>Back</Button>
-                <Button variant="dark" onClick={confirmUndertone}>See my match</Button>
+                <Button variant="secondary" onClick={() => setStep("capture")}>
+                  Back
+                </Button>
+                <Button variant="dark" onClick={confirmUndertone}>
+                  See my match
+                </Button>
               </div>
             </StepCard>
           )}
@@ -298,21 +344,25 @@ export function ShadeFinder() {
             <StepCard key="result" wide>
               <div className="text-center">
                 <span className="eyebrow">Your match</span>
-                <h2 className="mt-3 font-display text-4xl text-espresso">{match.shadeName}</h2>
-                <p className="mt-2 text-taupe">
+                <h2 className="font-display text-espresso mt-3 text-4xl">
+                  {match.shadeName}
+                </h2>
+                <p className="text-taupe mt-2">
                   {result.toneLabel} · {result.undertone} undertone
                 </p>
               </div>
 
               {/* Confidence */}
               <div className="mx-auto mt-8 max-w-sm">
-                <div className="flex items-center justify-between text-xs text-taupe">
+                <div className="text-taupe flex items-center justify-between text-xs">
                   <span>Match confidence</span>
-                  <span className="font-medium text-espresso">{result.confidence}%</span>
+                  <span className="text-espresso font-medium">
+                    {result.confidence}%
+                  </span>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-sand">
+                <div className="bg-sand mt-2 h-2 overflow-hidden rounded-full">
                   <motion.div
-                    className="h-full gradient-gold"
+                    className="gradient-gold h-full"
                     initial={{ width: 0 }}
                     animate={{ width: `${result.confidence}%` }}
                     transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -320,34 +370,97 @@ export function ShadeFinder() {
                 </div>
               </div>
 
-              {/* Before / after preview */}
+              {/* Before / after preview — uses your selfie when available */}
               <div className="mt-10 grid gap-6 sm:grid-cols-2">
                 <div>
-                  <div className="aspect-square overflow-hidden rounded-lg">
-                    <EditorialMedia seed="tone-bare" motif="jar" accent="#c9b3a0" className="h-full w-full" rounded={false} />
+                  <div className="relative aspect-square overflow-hidden rounded-lg">
+                    {preview ? (
+                      <>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={preview}
+                          alt="Bare skin"
+                          className="h-full w-full object-cover saturate-[0.9]"
+                        />
+                      </>
+                    ) : (
+                      <ProductImage
+                        seed="luminous-silk-foundation"
+                        src={imageForProduct("luminous-silk-foundation")}
+                        alt="Bare skin reference"
+                        className="h-full w-full saturate-[0.85]"
+                        rounded={false}
+                      />
+                    )}
                   </div>
-                  <p className="mt-2 text-center text-xs uppercase tracking-wider text-taupe">Bare skin</p>
+                  <p className="text-muted-foreground mt-2 text-center text-xs tracking-wider uppercase">
+                    Bare skin
+                  </p>
                 </div>
                 <div>
-                  <div className="aspect-square overflow-hidden rounded-lg ring-2 ring-gold">
-                    <EditorialMedia seed="tone-matched" motif="jar" accent={match.product.shades?.find((s) => s.id === match.shadeId)?.hex} className="h-full w-full" rounded={false} />
+                  <div className="ring-gold relative aspect-square overflow-hidden rounded-lg ring-2">
+                    {preview ? (
+                      <>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={preview}
+                          alt={`With ${match.shadeName}`}
+                          className="h-full w-full object-cover"
+                        />
+                        <div
+                          className="pointer-events-none absolute inset-0 mix-blend-soft-light"
+                          style={{
+                            backgroundColor:
+                              match.product.shades?.find(
+                                (s) => s.id === match.shadeId,
+                              )?.hex ?? "#d3a074",
+                            opacity: 0.35,
+                          }}
+                        />
+                      </>
+                    ) : (
+                      <ProductImage
+                        seed={matchedProduct.slug}
+                        alt={`With ${match.shadeName}`}
+                        className="h-full w-full"
+                        rounded={false}
+                      />
+                    )}
                   </div>
-                  <p className="mt-2 text-center text-xs uppercase tracking-wider text-gold">With {match.shadeName}</p>
+                  <p className="text-gold mt-2 text-center text-xs tracking-wider uppercase">
+                    With {match.shadeName}
+                  </p>
                 </div>
               </div>
 
               {/* Recommended product */}
-              <div className="mt-10 flex items-center gap-4 rounded-lg border border-line bg-cream p-4">
-                <Link href={`/product/${matchedProduct.slug}`} className="h-20 w-16 shrink-0 overflow-hidden rounded-md">
-                  <EditorialMedia seed={matchedProduct.slug} motif={motifForCategory(matchedProduct.category)} className="h-full w-full" rounded={false} />
+              <div className="border-line bg-surface mt-10 flex items-center gap-4 rounded-lg border p-4">
+                <Link
+                  href={`/product/${matchedProduct.slug}`}
+                  className="h-20 w-16 shrink-0 overflow-hidden rounded-md"
+                >
+                  <ProductImage
+                    seed={matchedProduct.slug}
+                    alt={matchedProduct.name}
+                    className="h-full w-full"
+                    rounded={false}
+                  />
                 </Link>
                 <div className="flex-1">
-                  <p className="font-display text-xl text-espresso">{matchedProduct.name}</p>
-                  <p className="text-sm text-taupe">Shade: {match.shadeName}</p>
+                  <p className="font-display text-espresso text-xl">
+                    {matchedProduct.name}
+                  </p>
+                  <p className="text-taupe text-sm">Shade: {match.shadeName}</p>
                 </div>
                 <Button
                   variant="dark"
-                  onClick={() => addToCart({ productId: matchedProduct.id, shadeId: match.shadeId, quantity: 1 })}
+                  onClick={() =>
+                    addToCart({
+                      productId: matchedProduct.id,
+                      shadeId: match.shadeId,
+                      quantity: 1,
+                    })
+                  }
                 >
                   Add to bag
                 </Button>
@@ -357,7 +470,7 @@ export function ShadeFinder() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-taupe hover:text-espresso"
+                  className="text-taupe hover:text-espresso flex items-center gap-2 text-xs tracking-[0.2em] uppercase"
                 >
                   <RefreshCcw size={14} /> Start over
                 </button>
@@ -370,7 +483,13 @@ export function ShadeFinder() {
   );
 }
 
-function StepCard({ children, wide }: { children: React.ReactNode; wide?: boolean }) {
+function StepCard({
+  children,
+  wide,
+}: {
+  children: React.ReactNode;
+  wide?: boolean;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -378,7 +497,7 @@ function StepCard({ children, wide }: { children: React.ReactNode; wide?: boolea
       exit={{ opacity: 0, y: -24 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "mx-auto rounded-lg border border-line bg-cream p-8 shadow-soft md:p-10",
+        "border-line bg-cream shadow-soft mx-auto rounded-lg border p-8 md:p-10",
         wide ? "max-w-2xl" : "max-w-xl",
       )}
     >
@@ -387,38 +506,58 @@ function StepCard({ children, wide }: { children: React.ReactNode; wide?: boolea
   );
 }
 
-function MethodButton({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick: () => void }) {
+function MethodButton({
+  icon,
+  label,
+  onClick,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="group flex flex-col items-center gap-3 rounded-lg border border-line bg-canvas p-6 transition-all hover:border-gold hover:shadow-soft"
+      className="group border-line bg-canvas hover:border-gold hover:shadow-soft flex flex-col items-center gap-3 rounded-lg border p-6 transition-all"
     >
-      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-champagne/60 text-cocoa transition-colors group-hover:gradient-gold group-hover:text-espresso">
+      <span className="bg-champagne/60 text-cocoa group-hover:gradient-gold group-hover:text-espresso flex h-14 w-14 items-center justify-center rounded-full transition-colors">
         {icon}
       </span>
-      <span className="text-sm text-espresso">{label}</span>
+      <span className="text-espresso text-sm">{label}</span>
     </button>
   );
 }
 
-function ToneSlider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+function ToneSlider({
+  value,
+  onChange,
+}: {
+  value: number;
+  onChange: (v: number) => void;
+}) {
   return (
     <div>
-      <p className="mb-3 text-center text-[0.7rem] uppercase tracking-[0.2em] text-cocoa">
+      <p className="text-cocoa mb-3 text-center text-[0.7rem] tracking-[0.2em] uppercase">
         Skin depth
       </p>
-      <div className="h-6 rounded-full" style={{ background: "linear-gradient(90deg,#f3ddc9,#e3bb96,#c8925f,#8f5626,#472712)" }} />
+      <div
+        className="h-6 rounded-full"
+        style={{
+          background:
+            "linear-gradient(90deg,#f3ddc9,#e3bb96,#c8925f,#8f5626,#472712)",
+        }}
+      />
       <input
         type="range"
         min={1}
         max={10}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-3 w-full accent-espresso"
+        className="accent-espresso mt-3 w-full"
         aria-label="Skin depth"
       />
-      <div className="mt-1 flex justify-between text-[0.6rem] uppercase tracking-wider text-taupe">
+      <div className="text-taupe mt-1 flex justify-between text-[0.6rem] tracking-wider uppercase">
         <span>Fair</span>
         <span>Medium</span>
         <span>Deep</span>
@@ -427,7 +566,13 @@ function ToneSlider({ value, onChange }: { value: number; onChange: (v: number) 
   );
 }
 
-function UndertonePicker({ value, onChange }: { value: Undertone; onChange: (u: Undertone) => void }) {
+function UndertonePicker({
+  value,
+  onChange,
+}: {
+  value: Undertone;
+  onChange: (u: Undertone) => void;
+}) {
   const options: { key: Undertone; label: string; hex: string }[] = [
     { key: "cool", label: "Cool", hex: "#d9b8b8" },
     { key: "neutral", label: "Neutral", hex: "#d8c3a5" },
@@ -442,18 +587,29 @@ function UndertonePicker({ value, onChange }: { value: Undertone; onChange: (u: 
           onClick={() => onChange(o.key)}
           className={cn(
             "flex flex-col items-center gap-2 rounded-lg border p-4 transition-all",
-            value === o.key ? "border-espresso bg-espresso/[0.03]" : "border-line hover:border-cocoa",
+            value === o.key
+              ? "border-espresso bg-espresso/[0.03]"
+              : "border-line hover:border-cocoa",
           )}
         >
-          <span className="h-8 w-8 rounded-full" style={{ background: o.hex }} />
-          <span className="text-sm text-espresso">{o.label}</span>
+          <span
+            className="h-8 w-8 rounded-full"
+            style={{ background: o.hex }}
+          />
+          <span className="text-espresso text-sm">{o.label}</span>
         </button>
       ))}
     </div>
   );
 }
 
-function AnalyzingLine({ children, delay }: { children: React.ReactNode; delay: number }) {
+function AnalyzingLine({
+  children,
+  delay,
+}: {
+  children: React.ReactNode;
+  delay: number;
+}) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setDone(true), delay + 500);
@@ -466,7 +622,11 @@ function AnalyzingLine({ children, delay }: { children: React.ReactNode; delay: 
       transition={{ delay: delay / 1000 }}
       className="flex items-center justify-center gap-2"
     >
-      {done ? <Check size={14} className="text-success" /> : <span className="h-3.5 w-3.5" />}
+      {done ? (
+        <Check size={14} className="text-success" />
+      ) : (
+        <span className="h-3.5 w-3.5" />
+      )}
       {children}
     </motion.p>
   );

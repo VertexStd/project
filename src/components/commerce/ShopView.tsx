@@ -54,7 +54,10 @@ export function ShopView() {
     if (category !== "all") list = list.filter((p) => p.category === category);
     if (searchQuery)
       list = list.filter((p) =>
-        [p.name, p.subtitle, ...p.tags].join(" ").toLowerCase().includes(searchQuery),
+        [p.name, p.subtitle, ...p.tags]
+          .join(" ")
+          .toLowerCase()
+          .includes(searchQuery),
       );
     if (concerns.length)
       list = list.filter((p) => concerns.some((c) => p.concerns.includes(c)));
@@ -78,13 +81,30 @@ export function ShopView() {
         list.sort((a, b) => Number(b.isNew ?? 0) - Number(a.isNew ?? 0));
         break;
       default:
-        list.sort((a, b) => Number(b.bestseller ?? 0) - Number(a.bestseller ?? 0));
+        list.sort(
+          (a, b) => Number(b.bestseller ?? 0) - Number(a.bestseller ?? 0),
+        );
     }
     return list;
-  }, [category, searchQuery, concerns, finishes, maxPrice, onlyBestsellers, onlyNew, sort]);
+  }, [
+    category,
+    searchQuery,
+    concerns,
+    finishes,
+    maxPrice,
+    onlyBestsellers,
+    onlyNew,
+    sort,
+  ]);
 
-  function toggle(list: string[], value: string, setter: (v: string[]) => void) {
-    setter(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+  function toggle(
+    list: string[],
+    value: string,
+    setter: (v: string[]) => void,
+  ) {
+    setter(
+      list.includes(value) ? list.filter((v) => v !== value) : [...list, value],
+    );
   }
 
   const filterPanel = (
@@ -93,7 +113,10 @@ export function ShopView() {
         <button
           type="button"
           onClick={() => setCategory("all")}
-          className={cn("filter-chip", category === "all" && "filter-chip-active")}
+          className={cn(
+            "filter-chip",
+            category === "all" && "filter-chip-active",
+          )}
         >
           All
         </button>
@@ -102,7 +125,10 @@ export function ShopView() {
             key={c.key}
             type="button"
             onClick={() => setCategory(c.key)}
-            className={cn("filter-chip", category === c.key && "filter-chip-active")}
+            className={cn(
+              "filter-chip",
+              category === c.key && "filter-chip-active",
+            )}
           >
             {c.label}
           </button>
@@ -115,7 +141,10 @@ export function ShopView() {
             key={c}
             type="button"
             onClick={() => toggle(concerns, c, setConcerns)}
-            className={cn("filter-chip capitalize", concerns.includes(c) && "filter-chip-active")}
+            className={cn(
+              "filter-chip capitalize",
+              concerns.includes(c) && "filter-chip-active",
+            )}
           >
             {c.replace("-", " ")}
           </button>
@@ -128,7 +157,10 @@ export function ShopView() {
             key={f}
             type="button"
             onClick={() => toggle(finishes, f, setFinishes)}
-            className={cn("filter-chip capitalize", finishes.includes(f) && "filter-chip-active")}
+            className={cn(
+              "filter-chip capitalize",
+              finishes.includes(f) && "filter-chip-active",
+            )}
           >
             {f}
           </button>
@@ -136,7 +168,7 @@ export function ShopView() {
       </FilterGroup>
 
       <div>
-        <h3 className="text-[0.7rem] uppercase tracking-[0.2em] text-espresso">
+        <h3 className="text-espresso text-[0.7rem] tracking-[0.2em] uppercase">
           Max price: ${maxPrice}
         </h3>
         <input
@@ -146,27 +178,27 @@ export function ShopView() {
           step={5}
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
-          className="mt-4 w-full accent-espresso"
+          className="accent-espresso mt-4 w-full"
           aria-label="Maximum price"
         />
       </div>
 
       <div className="space-y-3">
-        <label className="flex items-center gap-3 text-sm text-cocoa">
+        <label className="text-cocoa flex items-center gap-3 text-sm">
           <input
             type="checkbox"
             checked={onlyBestsellers}
             onChange={(e) => setOnlyBestsellers(e.target.checked)}
-            className="h-4 w-4 accent-espresso"
+            className="accent-espresso h-4 w-4"
           />
           Bestsellers only
         </label>
-        <label className="flex items-center gap-3 text-sm text-cocoa">
+        <label className="text-cocoa flex items-center gap-3 text-sm">
           <input
             type="checkbox"
             checked={onlyNew}
             onChange={(e) => setOnlyNew(e.target.checked)}
-            className="h-4 w-4 accent-espresso"
+            className="accent-espresso h-4 w-4"
           />
           New & limited
         </label>
@@ -175,16 +207,16 @@ export function ShopView() {
   );
 
   return (
-    <div className="container-lux pb-24 pt-36">
+    <div className="container-lux pt-36 pb-24">
       {/* Header */}
-      <div className="border-b border-line pb-8">
+      <div className="border-line border-b pb-8">
         <span className="eyebrow">The Boutique</span>
-        <h1 className="mt-4 font-display text-5xl text-espresso md:text-6xl">
+        <h1 className="font-display text-foreground mt-4 text-5xl md:text-6xl">
           {category === "all"
             ? "All Products"
             : CATEGORIES.find((c) => c.key === category)?.label}
         </h1>
-        <p className="mt-3 text-taupe">
+        <p className="text-muted-foreground mt-3">
           {filtered.length} {filtered.length === 1 ? "product" : "products"}
         </p>
       </div>
@@ -193,19 +225,22 @@ export function ShopView() {
         <button
           type="button"
           onClick={() => setFiltersOpen(true)}
-          className="flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-xs uppercase tracking-[0.15em] text-cocoa lg:hidden"
+          className="border-line text-muted-foreground hover:text-foreground flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs tracking-[0.15em] uppercase lg:hidden"
         >
           <SlidersHorizontal size={15} /> Filters
         </button>
         <div className="ml-auto flex items-center gap-3">
-          <label htmlFor="sort" className="text-xs uppercase tracking-[0.15em] text-taupe">
+          <label
+            htmlFor="sort"
+            className="text-muted-foreground text-xs tracking-[0.15em] uppercase"
+          >
             Sort
           </label>
           <select
             id="sort"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="rounded-full border border-line bg-cream px-4 py-2.5 text-sm text-espresso focus:border-espresso focus:outline-none"
+            className="border-line bg-surface text-foreground focus:border-gold rounded-full border px-4 py-2.5 text-sm focus:outline-none"
           >
             {SORTS.map((s) => (
               <option key={s.key} value={s.key}>
@@ -226,8 +261,8 @@ export function ShopView() {
         {filtered.length === 0 ? (
           <div className="flex min-h-[40vh] items-center justify-center text-center">
             <div>
-              <p className="font-display text-3xl text-espresso">No matches</p>
-              <p className="mt-2 text-taupe">Try adjusting your filters.</p>
+              <p className="font-display text-foreground text-3xl">No matches</p>
+              <p className="text-muted-foreground mt-2">Try adjusting your filters.</p>
             </div>
           </div>
         ) : (
@@ -248,17 +283,22 @@ export function ShopView() {
       {filtersOpen && (
         <div className="fixed inset-0 z-[200] lg:hidden">
           <div
-            className="absolute inset-0 bg-espresso/40 backdrop-blur-sm"
+            className="bg-espresso/40 absolute inset-0 backdrop-blur-sm"
             onClick={() => setFiltersOpen(false)}
           />
           <motion.div
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
-            className="absolute left-0 top-0 h-full w-80 max-w-[85%] overflow-y-auto bg-cream p-6"
+            className="bg-surface absolute top-0 left-0 h-full w-80 max-w-[85%] overflow-y-auto p-6"
           >
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="font-display text-2xl text-espresso">Filters</h2>
-              <button type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters">
+              <h2 className="font-display text-foreground text-2xl">Filters</h2>
+              <button
+                type="button"
+                onClick={() => setFiltersOpen(false)}
+                aria-label="Close filters"
+                className="text-foreground"
+              >
                 <X size={20} />
               </button>
             </div>
@@ -270,10 +310,18 @@ export function ShopView() {
   );
 }
 
-function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
+function FilterGroup({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
-      <h3 className="text-[0.7rem] uppercase tracking-[0.2em] text-espresso">{title}</h3>
+      <h3 className="text-espresso text-[0.7rem] tracking-[0.2em] uppercase">
+        {title}
+      </h3>
       <div className="mt-4 flex flex-wrap gap-2">{children}</div>
     </div>
   );

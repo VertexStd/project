@@ -45,7 +45,11 @@ const INTENTS: Intent[] = [
     respond: () => ({
       content:
         "Finding your perfect shade is my specialty. Our AI Shade Finder analyzes your skin tone and undertone from a selfie, then matches you to the closest foundation and concealer with a confidence score. Shall I take you there?",
-      suggestions: ["Open Shade Finder", "How does undertone work?", "Recommend a foundation"],
+      suggestions: [
+        "Open Shade Finder",
+        "How does undertone work?",
+        "Recommend a foundation",
+      ],
     }),
   },
   {
@@ -54,7 +58,11 @@ const INTENTS: Intent[] = [
       content:
         "For dry or dehydrated skin, hydration is everything. I'd pair our Rose Hydra Cream for a 72-hour moisture cushion with the Midnight Renewal Serum at night. Together they plump and smooth so makeup sits beautifully.",
       products: ["rose-hydra-cream", "midnight-serum"],
-      suggestions: ["Build me a routine", "Is this for sensitive skin?", "Show dewy makeup"],
+      suggestions: [
+        "Build me a routine",
+        "Is this for sensitive skin?",
+        "Show dewy makeup",
+      ],
     }),
   },
   {
@@ -63,7 +71,11 @@ const INTENTS: Intent[] = [
       content:
         "For oily or combination skin, I'd focus on a lightweight, non-comedogenic base and refining care. Our Velvet Matte Lip and a medium-coverage Luminous Silk keep shine in check without feeling heavy. Niacinamide in our serum also helps refine pores over time.",
       products: ["luminous-silk-foundation", "midnight-serum"],
-      suggestions: ["Build me a routine", "Show matte products", "Recommend skincare"],
+      suggestions: [
+        "Build me a routine",
+        "Show matte products",
+        "Recommend skincare",
+      ],
     }),
   },
   {
@@ -72,7 +84,11 @@ const INTENTS: Intent[] = [
       content:
         "To visibly soften fine lines, our Midnight Renewal Serum with encapsulated retinal and a 5-peptide matrix is clinically shown to smooth texture in four weeks — gently enough for sensitive skin. Pair with Rose Hydra Cream to seal in results.",
       products: ["midnight-serum", "rose-hydra-cream"],
-      suggestions: ["Is retinal irritating?", "Build me a routine", "Show clinical results"],
+      suggestions: [
+        "Is retinal irritating?",
+        "Build me a routine",
+        "Show clinical results",
+      ],
     }),
   },
   {
@@ -80,8 +96,16 @@ const INTENTS: Intent[] = [
     respond: () => ({
       content:
         "Here is a beautiful day-to-night routine I'd suggest:\n\nMorning — Cleanse, Rose Hydra Cream, SPF, then Luminous Silk Foundation.\nEvening — Cleanse, Midnight Renewal Serum, Rose Hydra Cream.\n\nYou can save this in your Beauty Profile and I'll remind you. Want me to add these to your bag?",
-      products: ["rose-hydra-cream", "midnight-serum", "luminous-silk-foundation"],
-      suggestions: ["Add routine to bag", "Save this routine", "Make it for oily skin"],
+      products: [
+        "rose-hydra-cream",
+        "midnight-serum",
+        "luminous-silk-foundation",
+      ],
+      suggestions: [
+        "Add routine to bag",
+        "Save this routine",
+        "Make it for oily skin",
+      ],
     }),
   },
   {
@@ -90,7 +114,11 @@ const INTENTS: Intent[] = [
       content:
         "Our Velvet Matte Lip Color is a cult favorite — cushiony, full pigment, and never drying. Crimson and Rosewood are perennial bestsellers, while Bare Silk is the perfect everyday nude. Would you like to try shades in the Virtual Try-On?",
       products: ["velvet-matte-lip"],
-      suggestions: ["Open Virtual Try-On", "Best nude shade?", "Something bold"],
+      suggestions: [
+        "Open Virtual Try-On",
+        "Best nude shade?",
+        "Something bold",
+      ],
     }),
   },
   {
@@ -98,8 +126,16 @@ const INTENTS: Intent[] = [
     respond: () => ({
       content:
         "For eyes, the Atelier Palette gives you twelve editorial neutrals for every look, the Precision Liquid Liner delivers a crisp 24-hour wing, and Silk Mascara adds clump-free length. Together they're a complete eye wardrobe.",
-      products: ["atelier-eyeshadow-palette", "precision-liquid-liner", "silk-lengthening-mascara"],
-      suggestions: ["Everyday eye look", "How to apply liner", "Open Virtual Try-On"],
+      products: [
+        "atelier-eyeshadow-palette",
+        "precision-liquid-liner",
+        "silk-lengthening-mascara",
+      ],
+      suggestions: [
+        "Everyday eye look",
+        "How to apply liner",
+        "Open Virtual Try-On",
+      ],
     }),
   },
   {
@@ -108,15 +144,30 @@ const INTENTS: Intent[] = [
       content:
         "For a lit-from-within flush, Cloud Blush melts into skin — try Rosewater for a universal wash. Layer Halo Glow Highlighter on the high points for that golden-hour gleam.",
       products: ["cloud-blush-liquid", "halo-glow-highlighter"],
-      suggestions: ["Best blush for my tone", "Show dewy makeup", "Open Virtual Try-On"],
+      suggestions: [
+        "Best blush for my tone",
+        "Show dewy makeup",
+        "Open Virtual Try-On",
+      ],
     }),
   },
   {
-    keywords: ["ingredient", "retinal", "retinol", "niacinamide", "hyaluronic", "peptide"],
+    keywords: [
+      "ingredient",
+      "retinal",
+      "retinol",
+      "niacinamide",
+      "hyaluronic",
+      "peptide",
+    ],
     respond: () => ({
       content:
         "Happy to explain! Retinal (retinaldehyde) resurfaces faster than retinol with less irritation. Niacinamide evens tone and refines pores. Hyaluronic acid holds up to 1000× its weight in water for plumping. Peptides support firmness. Which would you like to go deeper on?",
-      suggestions: ["Explain retinal", "Explain niacinamide", "What's in Midnight Serum?"],
+      suggestions: [
+        "Explain retinal",
+        "Explain niacinamide",
+        "What's in Midnight Serum?",
+      ],
     }),
   },
   {
@@ -150,7 +201,11 @@ const INTENTS: Intent[] = [
       content:
         "For sensitive skin, I recommend our fragrance-free heroes: Midnight Renewal Serum was tested with zero reported irritation, and Rose Hydra Cream is barrier-safe. Always patch-test, and I'm here if you have questions about any ingredient.",
       products: ["midnight-serum", "rose-hydra-cream"],
-      suggestions: ["Explain the ingredients", "Build a gentle routine", "Fragrance-free makeup"],
+      suggestions: [
+        "Explain the ingredients",
+        "Build a gentle routine",
+        "Fragrance-free makeup",
+      ],
     }),
   },
 ];
@@ -247,8 +302,10 @@ export function recommendFromQuiz(answers: QuizAnswers): Product[] {
       }
     }
     for (const goal of answers.goals) {
-      if (product.tags.some((t) => goal.toLowerCase().includes(t))) score += 1.5;
-      if (product.concerns.some((c) => goal.toLowerCase().includes(c))) score += 1;
+      if (product.tags.some((t) => goal.toLowerCase().includes(t)))
+        score += 1.5;
+      if (product.concerns.some((c) => goal.toLowerCase().includes(c)))
+        score += 1;
     }
     if (answers.budget === "under-40" && product.price <= 40) score += 1.5;
     if (answers.budget === "40-80" && product.price > 40 && product.price <= 80)
@@ -307,7 +364,10 @@ export function analyzeTone(
     "Deep",
     "Rich Deep",
   ];
-  const idx = Math.min(labels.length - 1, Math.max(0, Math.round(depthValue) - 1));
+  const idx = Math.min(
+    labels.length - 1,
+    Math.max(0, Math.round(depthValue) - 1),
+  );
   const foundation = getProductBySlug("luminous-silk-foundation");
   const hex =
     foundation?.shades?.find((s) => Math.abs(s.depth - depthValue) < 1)?.hex ??

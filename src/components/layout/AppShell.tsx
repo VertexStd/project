@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LoadingScreen } from "@/components/providers/LoadingScreen";
@@ -11,30 +11,26 @@ import { CartDrawer } from "@/components/commerce/CartDrawer";
 import { SearchOverlay } from "@/components/commerce/SearchOverlay";
 import { QuickView } from "@/components/commerce/QuickView";
 import { BeautyAssistant } from "@/components/assistant/BeautyAssistant";
-import { pageTransition } from "@/animations/variants";
 
 /** The persistent chrome around every route, plus global overlays. */
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const lenis = (window as unknown as { lenis?: { scrollTo: (y: number) => void } })
+      .lenis;
+    lenis?.scrollTo(0);
+  }, [pathname]);
 
   return (
     <>
       <LoadingScreen />
       <CustomCursor />
       <Header />
-      <AnimatePresence mode="wait">
-        <motion.main
-          key={pathname}
-          id="main"
-          variants={pageTransition}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          className="min-h-screen"
-        >
-          {children}
-        </motion.main>
-      </AnimatePresence>
+      <main id="main" className="min-h-screen">
+        {children}
+      </main>
       <Footer />
 
       {/* Global overlays */}

@@ -1,7 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PRODUCTS, getProductBySlug, getRelated } from "@/lib/products";
-import { buildMetadata, breadcrumbSchema, productSchema, faqSchema } from "@/lib/seo";
+import {
+  buildMetadata,
+  breadcrumbSchema,
+  productSchema,
+  faqSchema,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ProductDetail } from "@/components/product/ProductDetail";
 import { ProductResults } from "@/components/product/ProductResults";
@@ -68,7 +73,10 @@ export default async function ProductPage({
 
       <Section>
         <div className="container-lux">
-          <SectionHeader eyebrow="Complete the ritual" title="Frequently bought together" />
+          <SectionHeader
+            eyebrow="Complete the ritual"
+            title="Frequently bought together"
+          />
           <div className="mt-10">
             <FrequentlyBought main={product} extras={related} />
           </div>
@@ -95,7 +103,10 @@ export default async function ProductPage({
 
       <Section className="bg-cream">
         <div className="container-lux">
-          <SectionHeader eyebrow="You may also love" title="Recommended for you" />
+          <SectionHeader
+            eyebrow="You may also love"
+            title="Recommended for you"
+          />
           <div className="mt-12">
             <ProductRail products={related} ariaLabel="Recommended products" />
           </div>

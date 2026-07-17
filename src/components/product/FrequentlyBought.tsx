@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import type { Product } from "@/types";
-import { EditorialMedia, motifForCategory } from "@/components/ui/EditorialMedia";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { Button } from "@/components/ui/Button";
 import { useStore } from "@/components/providers/StoreProvider";
 import { formatPrice } from "@/lib/utils";
@@ -32,7 +32,7 @@ export function FrequentlyBought({
   }
 
   return (
-    <div className="rounded-lg border border-line bg-cream p-6 md:p-8">
+    <div className="border-line bg-cream rounded-lg border p-6 md:p-8">
       <div className="flex flex-wrap items-center gap-4">
         {items.map((product, i) => (
           <div key={product.id} className="flex items-center gap-4">
@@ -41,19 +41,22 @@ export function FrequentlyBought({
                 type="checkbox"
                 checked={selected[product.id] ?? false}
                 onChange={(e) =>
-                  setSelected((prev) => ({ ...prev, [product.id]: e.target.checked }))
+                  setSelected((prev) => ({
+                    ...prev,
+                    [product.id]: e.target.checked,
+                  }))
                 }
                 className="peer sr-only"
               />
-              <div className="h-24 w-20 overflow-hidden rounded-md ring-2 ring-transparent transition-all peer-checked:ring-espresso">
-                <EditorialMedia
+              <div className="peer-checked:ring-espresso h-24 w-20 overflow-hidden rounded-md ring-2 ring-transparent transition-all">
+                <ProductImage
                   seed={product.slug}
-                  motif={motifForCategory(product.category)}
+                  alt={product.name}
                   className="h-full w-full"
                   rounded={false}
                 />
               </div>
-              <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full border border-line bg-cream text-espresso peer-checked:gradient-gold">
+              <span className="border-line bg-cream text-espresso peer-checked:gradient-gold absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full border">
                 <Plus size={12} />
               </span>
             </label>
@@ -64,8 +67,11 @@ export function FrequentlyBought({
 
       <ul className="mt-6 space-y-2">
         {items.map((product) => (
-          <li key={product.id} className="flex items-center justify-between text-sm">
-            <span className="flex items-center gap-2 text-cocoa">
+          <li
+            key={product.id}
+            className="flex items-center justify-between text-sm"
+          >
+            <span className="text-cocoa flex items-center gap-2">
               <span
                 className={`h-2 w-2 rounded-full ${selected[product.id] ? "bg-gold" : "bg-nude"}`}
               />
@@ -76,10 +82,14 @@ export function FrequentlyBought({
         ))}
       </ul>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+      <div className="border-line mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-taupe">Total for {chosen.length}</p>
-          <p className="font-display text-3xl text-espresso">{formatPrice(total)}</p>
+          <p className="text-taupe text-xs tracking-[0.2em] uppercase">
+            Total for {chosen.length}
+          </p>
+          <p className="font-display text-espresso text-3xl">
+            {formatPrice(total)}
+          </p>
         </div>
         <Button onClick={addAll} variant="dark" disabled={chosen.length === 0}>
           Add {chosen.length} to bag

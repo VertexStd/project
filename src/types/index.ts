@@ -4,13 +4,7 @@
  */
 
 export type ProductCategory =
-  | "face"
-  | "eyes"
-  | "lips"
-  | "skincare"
-  | "fragrance"
-  | "tools"
-  | "sets";
+  "face" | "eyes" | "lips" | "skincare" | "fragrance" | "tools" | "sets";
 
 export type SkinType = "dry" | "oily" | "combination" | "normal" | "sensitive";
 

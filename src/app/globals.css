@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * LUMIÈRE design system
  * A warm, editorial luxury palette: champagne, rose nude, deep espresso,
@@ -24,6 +26,12 @@
   --color-success: #4f7a5b;
   --color-error: #a4544a;
 
+  /* Semantic tokens — adapt in .dark below */
+  --color-foreground: #241c17;
+  --color-muted-foreground: #8a7a6b;
+  --color-surface: #fbf8f4;
+  --color-surface-raised: #efe7dc;
+
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jost), system-ui, -apple-system, sans-serif;
 
@@ -32,10 +40,10 @@
   --radius-md: 0.875rem;
   --radius-lg: 1.5rem;
 
-  --shadow-soft: 0 2px 8px rgba(36, 28, 23, 0.04),
-    0 12px 40px rgba(36, 28, 23, 0.06);
-  --shadow-lift: 0 8px 24px rgba(36, 28, 23, 0.08),
-    0 30px 60px rgba(36, 28, 23, 0.1);
+  --shadow-soft:
+    0 2px 8px rgba(36, 28, 23, 0.04), 0 12px 40px rgba(36, 28, 23, 0.06);
+  --shadow-lift:
+    0 8px 24px rgba(36, 28, 23, 0.08), 0 30px 60px rgba(36, 28, 23, 0.1);
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -43,6 +51,35 @@
 @layer base {
   :root {
     color-scheme: light;
+  }
+
+  /* Dark mode — warm espresso luxury with readable contrast */
+  .dark {
+    color-scheme: dark;
+    --color-canvas: #12100e;
+    --color-cream: #fbf8f4;
+    --color-ivory: #ffffff;
+    --color-sand: #242019;
+    --color-champagne: #3d3530;
+    --color-nude: #5c4f44;
+    --color-rose: #c89a8a;
+    --color-blush: #6b5248;
+    --color-espresso: #241c17;
+    --color-cocoa: #d4c8bc;
+    --color-taupe: #b5a898;
+    --color-gold: #c9a877;
+    --color-gold-soft: #d4b896;
+    --color-line: #3a332c;
+    --color-success: #6a9a76;
+    --color-error: #c47066;
+    --color-foreground: #f5f0eb;
+    --color-muted-foreground: #b5a898;
+    --color-surface: #1c1916;
+    --color-surface-raised: #242019;
+    --shadow-soft:
+      0 2px 8px rgba(0, 0, 0, 0.25), 0 12px 40px rgba(0, 0, 0, 0.35);
+    --shadow-lift:
+      0 8px 24px rgba(0, 0, 0, 0.35), 0 30px 60px rgba(0, 0, 0, 0.45);
   }
 
   * {
@@ -57,7 +94,7 @@
 
   body {
     background-color: var(--color-canvas);
-    color: var(--color-espresso);
+    color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv01";
     letter-spacing: 0.01em;
@@ -71,11 +108,17 @@
     font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 1.05;
+    color: var(--color-foreground);
   }
 
   ::selection {
     background-color: var(--color-champagne);
     color: var(--color-espresso);
+  }
+
+  .dark ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-canvas);
   }
 
   /* Accessible, luxurious focus ring */
@@ -111,6 +154,13 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-rose);
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    border-color: var(--color-canvas);
   }
 }
 
@@ -172,10 +222,25 @@
   .filter-chip:hover {
     border-color: var(--color-espresso);
   }
+
+  .dark .filter-chip {
+    color: var(--color-muted-foreground);
+  }
   .filter-chip-active {
     background-color: var(--color-espresso);
     border-color: var(--color-espresso);
     color: var(--color-cream);
+  }
+
+  .dark .filter-chip:hover {
+    border-color: var(--color-gold);
+    color: var(--color-foreground);
+  }
+
+  .dark .filter-chip-active {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-canvas);
   }
 }
 
@@ -186,6 +251,13 @@
       transparent 1px
     );
     background-size: 3px 3px;
+  }
+
+  .dark .bg-grain {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    );
   }
 
   .gradient-gold {
@@ -209,6 +281,37 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  /* Dark mode: remap surface utilities & fix text contrast */
+  .dark .bg-cream {
+    background-color: var(--color-surface);
+  }
+
+  .dark .bg-sand {
+    background-color: var(--color-surface-raised);
+  }
+
+  .dark .text-espresso {
+    color: var(--color-foreground);
+  }
+
+  .dark .text-cocoa,
+  .dark .text-taupe {
+    color: var(--color-muted-foreground);
+  }
+
+  .dark select,
+  .dark input:not([type="checkbox"]):not([type="radio"]),
+  .dark textarea {
+    color: var(--color-foreground);
+    background-color: var(--color-surface);
+    border-color: var(--color-line);
+  }
+
+  .dark option {
+    background-color: var(--color-surface);
+    color: var(--color-foreground);
   }
 }
 

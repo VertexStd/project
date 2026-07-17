@@ -4,10 +4,21 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, Menu, Search, ShoppingBag, Sparkles, User, X } from "lucide-react";
+import {
+  Heart,
+  Menu,
+  Moon,
+  Search,
+  ShoppingBag,
+  Sparkles,
+  Sun,
+  User,
+  X,
+} from "lucide-react";
 import { NAV_LINKS, SITE } from "@/lib/site";
 import { useUI } from "@/components/providers/UIProvider";
 import { useStore } from "@/components/providers/StoreProvider";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { cn } from "@/lib/utils";
 
 const ANNOUNCEMENTS = [
@@ -18,8 +29,10 @@ const ANNOUNCEMENTS = [
 
 export function Header() {
   const pathname = usePathname();
-  const { openCart, openSearch, openMenu, close, overlay, openAssistant } = useUI();
+  const { openCart, openSearch, openMenu, close, overlay, openAssistant } =
+    useUI();
   const { cartCount, wishlist, hydrated } = useStore();
+  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [announceIndex, setAnnounceIndex] = useState(0);
 
@@ -52,7 +65,7 @@ export function Header() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -12, opacity: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-[0.65rem] uppercase tracking-[0.25em] text-cream/90"
+              className="text-cream/90 text-[0.65rem] tracking-[0.25em] uppercase"
             >
               {ANNOUNCEMENTS[announceIndex]}
             </motion.p>
@@ -66,7 +79,7 @@ export function Header() {
           "border-b transition-all duration-500",
           scrolled
             ? "border-line/80 bg-cream/85 backdrop-blur-xl"
-            : "border-transparent bg-canvas/40 backdrop-blur-sm",
+            : "bg-canvas/40 border-transparent backdrop-blur-sm",
         )}
       >
         <nav
@@ -78,7 +91,7 @@ export function Header() {
             <button
               type="button"
               onClick={menuOpen ? close : openMenu}
-              className="lg:hidden"
+              className="text-foreground lg:hidden"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
             >
@@ -90,8 +103,8 @@ export function Header() {
                   <Link
                     href={link.href}
                     className={cn(
-                      "link-underline text-[0.7rem] uppercase tracking-[0.2em] text-cocoa transition-colors hover:text-espresso",
-                      pathname === link.href && "text-espresso",
+                      "link-underline text-muted-foreground hover:text-foreground text-[0.7rem] tracking-[0.2em] uppercase transition-colors",
+                      pathname === link.href && "text-foreground",
                     )}
                   >
                     {link.label}
@@ -107,7 +120,7 @@ export function Header() {
             className="shrink-0 text-center"
             aria-label={`${SITE.name} home`}
           >
-            <span className="font-display text-2xl tracking-[0.2em] text-espresso md:text-[1.75rem]">
+            <span className="font-display text-foreground text-2xl tracking-[0.2em] md:text-[1.75rem]">
               {SITE.name}
             </span>
           </Link>
@@ -116,8 +129,16 @@ export function Header() {
           <div className="flex flex-1 items-center justify-end gap-4 md:gap-5">
             <button
               type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+            <button
+              type="button"
               onClick={() => openAssistant()}
-              className="hidden items-center gap-1.5 text-cocoa transition-colors hover:text-espresso sm:inline-flex"
+              className="text-muted-foreground hover:text-foreground hidden items-center gap-1.5 transition-colors sm:inline-flex"
               aria-label="Open AI beauty assistant"
             >
               <Sparkles size={18} />
@@ -126,25 +147,25 @@ export function Header() {
               type="button"
               onClick={openSearch}
               aria-label="Search"
-              className="text-cocoa transition-colors hover:text-espresso"
+              className="text-muted-foreground hover:text-foreground transition-colors"
             >
               <Search size={18} />
             </button>
             <Link
               href="/account"
               aria-label="Account"
-              className="hidden text-cocoa transition-colors hover:text-espresso sm:block"
+              className="text-muted-foreground hover:text-foreground hidden transition-colors sm:block"
             >
               <User size={18} />
             </Link>
             <Link
               href="/wishlist"
               aria-label={`Wishlist, ${wishlist.length} items`}
-              className="relative text-cocoa transition-colors hover:text-espresso"
+              className="text-muted-foreground hover:text-foreground relative transition-colors"
             >
               <Heart size={18} />
               {hydrated && wishlist.length > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose px-1 text-[0.55rem] text-cream">
+                <span className="bg-rose text-cream absolute -top-2 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[0.55rem]">
                   {wishlist.length}
                 </span>
               )}
@@ -153,11 +174,11 @@ export function Header() {
               type="button"
               onClick={openCart}
               aria-label={`Shopping bag, ${cartCount} items`}
-              className="relative text-cocoa transition-colors hover:text-espresso"
+              className="text-muted-foreground hover:text-foreground relative transition-colors"
             >
               <ShoppingBag size={18} />
               {hydrated && cartCount > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-espresso px-1 text-[0.55rem] text-cream">
+                <span className="bg-espresso text-cream absolute -top-2 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[0.55rem]">
                   {cartCount}
                 </span>
               )}
@@ -180,7 +201,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.3 }}
-          className="border-b border-line bg-cream lg:hidden"
+          className="border-line bg-surface border-b lg:hidden"
         >
           <ul className="container-lux flex flex-col py-4">
             {NAV_LINKS.map((link) => (
@@ -188,7 +209,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 <Link
                   href={link.href}
                   onClick={onClose}
-                  className="block py-3 font-display text-2xl text-espresso"
+                  className="font-display text-foreground block py-3 text-2xl"
                 >
                   {link.label}
                 </Link>
@@ -198,7 +219,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               <Link
                 href="/account"
                 onClick={onClose}
-                className="block py-3 font-display text-2xl text-espresso"
+                className="font-display text-foreground block py-3 text-2xl"
               >
                 Account
               </Link>

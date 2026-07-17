@@ -27,11 +27,11 @@ export function SectionHeader({
       )}
     >
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2 className="max-w-3xl text-balance font-display text-4xl leading-[1.05] text-espresso md:text-5xl">
+      <h2 className="font-display text-espresso max-w-3xl text-4xl leading-[1.05] text-balance md:text-5xl">
         {title}
       </h2>
       {description && (
-        <p className="max-w-xl text-balance text-base leading-relaxed text-taupe">
+        <p className="text-taupe max-w-xl text-base leading-relaxed text-balance">
           {description}
         </p>
       )}

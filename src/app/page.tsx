@@ -1,14 +1,16 @@
-import { getBestsellers, PRODUCTS } from "@/lib/products";
+import { getBestsellers } from "@/lib/products";
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
-import { ExperienceSection } from "@/components/home/ExperienceSection";
-import { StorySplit } from "@/components/home/StorySplit";
+import { BestsellersGrid } from "@/components/home/BestsellersGrid";
+import { BundleSection } from "@/components/home/BundleSection";
+import { ShopTheLook } from "@/components/home/ShopTheLook";
+import { BeforeAfterHome } from "@/components/home/BeforeAfterHome";
+import { BrandPromise } from "@/components/home/BrandPromise";
+import { HowToUse } from "@/components/home/HowToUse";
 import { Testimonials } from "@/components/home/Testimonials";
-import { RewardsTeaser } from "@/components/home/RewardsTeaser";
-import { ProductRail } from "@/components/commerce/ProductRail";
+import { ExperienceSection } from "@/components/home/ExperienceSection";
 import { Section, SectionHeader } from "@/components/ui/Section";
-import { Reveal } from "@/components/ui/Reveal";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -19,26 +21,54 @@ export const metadata = buildMetadata({
 
 export default function HomePage() {
   const bestsellers = getBestsellers();
-  const newArrivals = Array.from(
-    new Map(
-      [...PRODUCTS.filter((p) => p.isNew || p.limited), ...PRODUCTS].map((p) => [
-        p.id,
-        p,
-      ]),
-    ).values(),
-  ).slice(0, 8);
 
   return (
     <>
       <Hero />
       <Marquee />
 
+      {/* Bestsellers — ZERO-style grid with shade swatches */}
+      <Section className="bg-cream">
+        <div className="container-lux">
+          <SectionHeader
+            eyebrow="Our bestsellers"
+            title="Loved by our community"
+            description="The heroes our clients return to again and again."
+          />
+          <div className="mt-12">
+            <BestsellersGrid products={bestsellers} />
+          </div>
+          <div className="mt-10 text-center">
+            <a
+              href="/shop"
+              className="link-underline text-cocoa hover:text-espresso text-[0.7rem] tracking-[0.2em] uppercase"
+            >
+              View all products
+            </a>
+          </div>
+        </div>
+      </Section>
+
+      {/* Bundle Up & Save */}
+      <Section>
+        <div className="container-lux">
+          <BundleSection />
+        </div>
+      </Section>
+
+      {/* Shop the Look */}
+      <Section className="bg-cream">
+        <div className="container-lux">
+          <ShopTheLook />
+        </div>
+      </Section>
+
+      {/* Popular Categories */}
       <Section>
         <div className="container-lux">
           <SectionHeader
-            eyebrow="Shop by category"
-            title="Curated for every ritual"
-            description="From a flawless complexion to couture color and clinical skincare, explore the pillars of the house."
+            eyebrow="Explore"
+            title="Popular categories"
           />
           <div className="mt-12">
             <CategoryGrid />
@@ -46,19 +76,28 @@ export default function HomePage() {
         </div>
       </Section>
 
+      {/* Before & After */}
       <Section className="bg-cream">
         <div className="container-lux">
-          <SectionHeader
-            eyebrow="The bestsellers"
-            title="Loved by thousands, worn everywhere"
-            description="The heroes our clients return to again and again."
-          />
-          <div className="mt-12">
-            <ProductRail products={bestsellers} ariaLabel="Bestselling products" />
-          </div>
+          <BeforeAfterHome />
         </div>
       </Section>
 
+      {/* Brand Promise */}
+      <Section>
+        <div className="container-lux">
+          <BrandPromise />
+        </div>
+      </Section>
+
+      {/* How to Use */}
+      <Section className="bg-cream">
+        <div className="container-lux">
+          <HowToUse />
+        </div>
+      </Section>
+
+      {/* Intelligent beauty tools */}
       <Section>
         <div className="container-lux">
           <SectionHeader
@@ -74,35 +113,18 @@ export default function HomePage() {
         </div>
       </Section>
 
+      {/* Testimonials */}
       <Section className="bg-cream">
-        <div className="container-lux">
-          <StorySplit />
-        </div>
-      </Section>
-
-      <Section>
         <div className="container-lux">
           <SectionHeader
-            eyebrow="New & limited"
-            title="The latest from the atelier"
+            align="center"
+            eyebrow="Client testimonials"
+            title="What they say"
+            className="mx-auto"
           />
           <div className="mt-12">
-            <ProductRail products={newArrivals} ariaLabel="New arrivals" />
+            <Testimonials />
           </div>
-        </div>
-      </Section>
-
-      <Section className="bg-cream">
-        <div className="container-lux">
-          <Testimonials />
-        </div>
-      </Section>
-
-      <Section>
-        <div className="container-lux">
-          <Reveal>
-            <RewardsTeaser />
-          </Reveal>
         </div>
       </Section>
     </>

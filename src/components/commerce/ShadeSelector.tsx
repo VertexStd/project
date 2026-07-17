@@ -24,10 +24,10 @@ export function ShadeSelector({
   return (
     <div>
       <div className="flex items-center justify-between">
-        <span className="text-[0.7rem] uppercase tracking-[0.2em] text-cocoa">
+        <span className="text-cocoa text-[0.7rem] tracking-[0.2em] uppercase">
           Shade{selected ? `: ${selected.name}` : ""}
         </span>
-        <span className="text-[0.7rem] text-taupe">{shades.length} shades</span>
+        <span className="text-taupe text-[0.7rem]">{shades.length} shades</span>
       </div>
       <div
         className="mt-3 flex flex-wrap gap-2"
@@ -46,9 +46,11 @@ export function ShadeSelector({
               disabled={!shade.inStock}
               onClick={() => onSelect(shade)}
               className={cn(
-                "relative rounded-full ring-offset-2 ring-offset-cream transition-all",
+                "ring-offset-cream relative rounded-full ring-offset-2 transition-all",
                 dim,
-                active ? "ring-2 ring-espresso" : "ring-1 ring-line hover:ring-cocoa",
+                active
+                  ? "ring-espresso ring-2"
+                  : "ring-line hover:ring-cocoa ring-1",
                 !shade.inStock && "cursor-not-allowed opacity-40",
               )}
               style={{ background: shade.hex }}
@@ -56,11 +58,11 @@ export function ShadeSelector({
               {active && (
                 <Check
                   size={14}
-                  className="absolute inset-0 m-auto text-cream mix-blend-difference"
+                  className="text-cream absolute inset-0 m-auto mix-blend-difference"
                 />
               )}
               {!shade.inStock && (
-                <span className="absolute inset-0 m-auto h-px w-full rotate-45 bg-espresso/50" />
+                <span className="bg-espresso/50 absolute inset-0 m-auto h-px w-full rotate-45" />
               )}
             </button>
           );

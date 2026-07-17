@@ -1,7 +1,7 @@
 import { artFor, artToCss } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
-type Motif = "bottle" | "compact" | "lipstick" | "dropper" | "jar" | "flat";
+export type Motif = "bottle" | "compact" | "lipstick" | "dropper" | "jar" | "flat";
 
 interface EditorialMediaProps {
   seed: string;
@@ -34,7 +34,7 @@ export function EditorialMedia({
   return (
     <div
       className={cn(
-        "relative isolate flex items-center justify-center overflow-hidden bg-sand",
+        "bg-sand relative isolate flex items-center justify-center overflow-hidden",
         rounded && "rounded-lg",
         className,
       )}
@@ -42,15 +42,15 @@ export function EditorialMedia({
       role="img"
       aria-label={label ?? "Editorial product still"}
     >
-      <div className="absolute inset-0 bg-grain opacity-60" aria-hidden />
+      <div className="bg-grain absolute inset-0 opacity-60" aria-hidden />
       <div
-        className="absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-40 blur-2xl"
+        className="absolute -top-10 -right-10 h-40 w-40 rounded-full opacity-40 blur-2xl"
         style={{ background: art.glow }}
         aria-hidden
       />
       <ProductMotif motif={motif} accent={art.to} />
       {label && (
-        <span className="absolute bottom-4 left-4 max-w-[70%] font-display text-sm italic text-espresso/70">
+        <span className="font-display text-espresso/70 absolute bottom-4 left-4 max-w-[70%] text-sm italic">
           {label}
         </span>
       )}
@@ -95,7 +95,15 @@ function ProductMotif({ motif, accent }: { motif: Motif; accent: string }) {
             stroke={stroke}
             strokeWidth={1.5}
           />
-          <line x1="38" y1="70" x2="82" y2="70" stroke={stroke} strokeWidth={1} opacity={0.5} />
+          <line
+            x1="38"
+            y1="70"
+            x2="82"
+            y2="70"
+            stroke={stroke}
+            strokeWidth={1}
+            opacity={0.5}
+          />
         </>
       )}
       {motif === "dropper" && (
@@ -113,25 +121,75 @@ function ProductMotif({ motif, accent }: { motif: Motif; accent: string }) {
         <>
           <path d="M50 6 l20 0 l-4 34 l-12 0 z" {...common} />
           <rect x="46" y="40" width="28" height="18" rx="3" {...common} />
-          <rect x="42" y="58" width="36" height="86" rx="6" fill={`url(#g-${motif})`} stroke={stroke} strokeWidth={1.5} />
+          <rect
+            x="42"
+            y="58"
+            width="36"
+            height="86"
+            rx="6"
+            fill={`url(#g-${motif})`}
+            stroke={stroke}
+            strokeWidth={1.5}
+          />
         </>
       )}
       {motif === "compact" && (
         <>
-          <ellipse cx="60" cy="80" rx="46" ry="46" fill={`url(#g-${motif})`} stroke={stroke} strokeWidth={1.5} />
-          <ellipse cx="60" cy="80" rx="30" ry="30" fill={fill} stroke={stroke} strokeWidth={1} />
+          <ellipse
+            cx="60"
+            cy="80"
+            rx="46"
+            ry="46"
+            fill={`url(#g-${motif})`}
+            stroke={stroke}
+            strokeWidth={1.5}
+          />
+          <ellipse
+            cx="60"
+            cy="80"
+            rx="30"
+            ry="30"
+            fill={fill}
+            stroke={stroke}
+            strokeWidth={1}
+          />
         </>
       )}
       {motif === "jar" && (
         <>
           <rect x="34" y="20" width="52" height="18" rx="6" {...common} />
-          <rect x="30" y="38" width="60" height="100" rx="14" fill={`url(#g-${motif})`} stroke={stroke} strokeWidth={1.5} />
+          <rect
+            x="30"
+            y="38"
+            width="60"
+            height="100"
+            rx="14"
+            fill={`url(#g-${motif})`}
+            stroke={stroke}
+            strokeWidth={1.5}
+          />
         </>
       )}
       {motif === "flat" && (
         <>
-          <rect x="24" y="40" width="72" height="80" rx="10" fill={`url(#g-${motif})`} stroke={stroke} strokeWidth={1.5} />
-          <circle cx="60" cy="80" r="18" fill={fill} stroke={stroke} strokeWidth={1} />
+          <rect
+            x="24"
+            y="40"
+            width="72"
+            height="80"
+            rx="10"
+            fill={`url(#g-${motif})`}
+            stroke={stroke}
+            strokeWidth={1.5}
+          />
+          <circle
+            cx="60"
+            cy="80"
+            r="18"
+            fill={fill}
+            stroke={stroke}
+            strokeWidth={1}
+          />
         </>
       )}
     </svg>

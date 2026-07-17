@@ -14,7 +14,9 @@ export function buildMetadata({
   path?: string;
   images?: string[];
 }): Metadata {
-  const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+  const fullTitle = title
+    ? `${title} — ${SITE.name}`
+    : `${SITE.name} — ${SITE.tagline}`;
   const desc = description ?? SITE.description;
   const url = `${SITE.url}${path}`;
 
