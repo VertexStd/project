@@ -26,8 +26,8 @@ export function ShopTheLook() {
   })).filter((item) => item.product);
 
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-12">
-      <Reveal className="lg:col-span-5">
+    <div className="grid min-w-0 items-center gap-10 lg:grid-cols-12">
+      <Reveal className="min-w-0 lg:col-span-5">
         <div className="relative aspect-[3/4] overflow-hidden rounded-lg">
           <Image
             src={EDITORIAL_IMAGES.shopLook}
@@ -37,7 +37,7 @@ export function ShopTheLook() {
             sizes="(max-width: 1024px) 100vw, 40vw"
           />
           <div className="from-espresso/50 absolute inset-0 bg-gradient-to-t to-transparent" />
-          <div className="absolute bottom-6 left-6">
+          <div className="absolute bottom-6 left-6 right-6">
             <span className="eyebrow">The edit</span>
             <h2 className="font-display text-cream mt-2 text-4xl">Shop The Look</h2>
             <p className="text-cream/80 mt-2 text-sm">The Nude — worn everywhere</p>
@@ -45,7 +45,7 @@ export function ShopTheLook() {
         </div>
       </Reveal>
 
-      <div className="lg:col-span-7">
+      <div className="min-w-0 lg:col-span-7">
         <Reveal>
           <p className="text-taupe max-w-md text-sm leading-relaxed">
             A complete complexion ritual in five steps — from flawless base to
@@ -53,7 +53,7 @@ export function ShopTheLook() {
           </p>
         </Reveal>
 
-        <ul className="no-scrollbar mt-8 flex gap-4 overflow-x-auto pb-2">
+        <ul className="no-scrollbar mt-8 flex max-w-full gap-4 overflow-x-auto overscroll-x-contain pb-2">
           {products.map(({ product, label }) =>
             product ? (
               <li key={product.id} className="w-44 shrink-0">

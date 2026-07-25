@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <LoadingScreen />
       <CustomCursor />
       <Header />
-      <main id="main" className="min-h-screen">
+      <main id="main" className="min-h-screen w-full max-w-full overflow-x-clip">
         {children}
       </main>
       <Footer />

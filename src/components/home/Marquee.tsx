@@ -16,9 +16,9 @@ const ITEMS = [
 export function Marquee() {
   const row = [...ITEMS, ...ITEMS];
   return (
-    <div className="border-line bg-espresso text-cream overflow-hidden border-y py-4">
+    <div className="border-line bg-espresso text-cream w-full max-w-full overflow-x-clip border-y py-4">
       <motion.div
-        className="flex w-max gap-12 whitespace-nowrap"
+        className="flex w-max max-w-none gap-12 whitespace-nowrap will-change-transform"
         animate={{ x: ["0%", "-50%"] }}
         transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
       >

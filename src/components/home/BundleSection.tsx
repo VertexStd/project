@@ -48,8 +48,8 @@ const BUNDLES = [
 /** ZERO-style "Bundle Up & Save" section with strikethrough pricing. */
 export function BundleSection() {
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-2">
-      <Reveal>
+    <div className="grid min-w-0 items-center gap-10 lg:grid-cols-2">
+      <Reveal className="min-w-0">
         <div className="relative aspect-[4/5] overflow-hidden rounded-lg lg:aspect-square">
           <ProductImage
             seed="bundle-hero"
@@ -75,16 +75,16 @@ export function BundleSection() {
         </div>
       </Reveal>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-4">
         {BUNDLES.map((bundle) => {
           const thumb = PRODUCTS.find((p) =>
             bundle.productSlugs.includes(p.slug),
           );
           return (
-            <Reveal key={bundle.id}>
+            <Reveal key={bundle.id} className="min-w-0">
               <Link
                 href={bundle.href}
-                className="border-line bg-cream hover:border-espresso group flex gap-5 rounded-lg border p-5 transition-colors"
+                className="border-line bg-cream hover:border-espresso group flex min-w-0 gap-3 rounded-lg border p-4 transition-colors sm:gap-5 sm:p-5"
               >
                 {thumb && (
                   <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-md">

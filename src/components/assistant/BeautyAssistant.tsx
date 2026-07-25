@@ -81,7 +81,7 @@ export function BeautyAssistant() {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 2.2, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "group bg-espresso text-cream shadow-lift hover:bg-cocoa fixed right-6 bottom-6 z-[190] flex items-center gap-2 rounded-full py-3 pr-5 pl-3 transition-colors",
+          "group bg-espresso text-cream shadow-lift hover:bg-cocoa fixed right-4 bottom-4 z-[190] flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full py-3 pr-4 pl-3 transition-colors sm:right-6 sm:bottom-6 sm:pr-5",
           open && "pointer-events-none opacity-0",
         )}
       >

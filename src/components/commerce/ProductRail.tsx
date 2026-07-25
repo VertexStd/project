@@ -27,7 +27,7 @@ export function ProductRail({
   }
 
   return (
-    <div className="relative">
+    <div className="relative min-w-0 max-w-full">
       <div className="mb-4 flex justify-end gap-2">
         <button
           type="button"
@@ -48,7 +48,7 @@ export function ProductRail({
       </div>
       <ul
         ref={trackRef}
-        className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2"
+        className="no-scrollbar flex max-w-full snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-2"
         aria-label={ariaLabel}
       >
         {products.map((product) => (

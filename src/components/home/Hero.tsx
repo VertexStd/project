@@ -25,7 +25,7 @@ export function Hero() {
       <div className="from-black/70 via-black/30 absolute inset-0 bg-gradient-to-r to-transparent" />
       <div className="bg-grain absolute inset-0 opacity-30" />
 
-      <div className="container-lux relative z-10">
+      <div className="container-lux relative z-10 w-full min-w-0">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -34,13 +34,13 @@ export function Hero() {
         >
           <span className="eyebrow text-cream/90">Makeup for real people</span>
 
-          <h1 className="font-display text-cream mt-5 text-6xl leading-[0.92] sm:text-7xl md:text-8xl">
+          <h1 className="font-display text-cream mt-5 text-5xl leading-[0.92] min-[400px]:text-6xl sm:text-7xl md:text-8xl">
             Meet the
             <br />
             <span className="italic">Nudes</span>
           </h1>
 
-          <p className="text-cream/80 mt-6 max-w-md text-lg leading-relaxed">
+          <p className="text-cream/80 mt-6 max-w-md text-base leading-relaxed sm:text-lg">
             Clinically-proven skincare and couture color — discover your perfect
             shade in seconds with our AI Shade Finder.
           </p>
@@ -59,15 +59,17 @@ export function Hero() {
             </Button>
           </div>
 
-          <dl className="mt-12 flex gap-10">
+          <dl className="mt-12 flex flex-wrap gap-x-8 gap-y-4 sm:gap-10">
             {[
               ["24", "shade range"],
               ["4.8★", "avg. rating"],
               ["100%", "cruelty-free"],
             ].map(([stat, label]) => (
-              <div key={label}>
-                <dt className="font-display text-cream text-3xl">{stat}</dt>
-                <dd className="text-cream/60 mt-1 text-xs tracking-[0.2em] uppercase">
+              <div key={label} className="min-w-0">
+                <dt className="font-display text-cream text-2xl sm:text-3xl">
+                  {stat}
+                </dt>
+                <dd className="text-cream/60 mt-1 text-[0.65rem] tracking-[0.2em] uppercase sm:text-xs">
                   {label}
                 </dd>
               </div>

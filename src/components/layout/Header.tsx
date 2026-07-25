@@ -54,9 +54,9 @@ export function Header() {
   const menuOpen = overlay === "menu";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[100]">
+    <header className="fixed inset-x-0 top-0 z-[100] w-full max-w-full overflow-x-clip">
       {/* Announcement bar */}
-      <div className="bg-espresso text-cream">
+      <div className="bg-espresso text-cream w-full">
         <div className="container-lux flex h-9 items-center justify-center overflow-hidden text-center">
           <AnimatePresence mode="wait">
             <motion.p
@@ -65,7 +65,7 @@ export function Header() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -12, opacity: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-cream/90 text-[0.65rem] tracking-[0.25em] uppercase"
+              className="text-cream/90 truncate px-1 text-[0.6rem] tracking-[0.18em] uppercase min-[400px]:text-[0.65rem] min-[400px]:tracking-[0.25em]"
             >
               {ANNOUNCEMENTS[announceIndex]}
             </motion.p>
@@ -83,15 +83,15 @@ export function Header() {
         )}
       >
         <nav
-          className="container-lux flex h-16 items-center justify-between gap-4"
+          className="container-lux flex h-14 items-center justify-between gap-2 sm:h-16 sm:gap-4"
           aria-label="Primary"
         >
           {/* Left: menu (mobile) + nav (desktop) */}
-          <div className="flex flex-1 items-center gap-6">
+          <div className="flex min-w-0 flex-1 items-center gap-6">
             <button
               type="button"
               onClick={menuOpen ? close : openMenu}
-              className="text-foreground lg:hidden"
+              className="text-foreground shrink-0 lg:hidden"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
             >
@@ -120,13 +120,13 @@ export function Header() {
             className="shrink-0 text-center"
             aria-label={`${SITE.name} home`}
           >
-            <span className="font-display text-foreground text-2xl tracking-[0.2em] md:text-[1.75rem]">
+            <span className="font-display text-foreground text-xl tracking-[0.16em] sm:text-2xl sm:tracking-[0.2em] md:text-[1.75rem]">
               {SITE.name}
             </span>
           </Link>
 
           {/* Right: actions */}
-          <div className="flex flex-1 items-center justify-end gap-4 md:gap-5">
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-3 sm:gap-4 md:gap-5">
             <button
               type="button"
               onClick={toggleTheme}
